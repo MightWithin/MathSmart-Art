@@ -1,0 +1,27 @@
+/* 公告附件。阅读页和原站弹窗共用。 */
+html.msa .msa-notice-attachments { margin-top: var(--msa-space-5, 24px); padding-top: var(--msa-space-4, 16px); border-top: 1px solid var(--msa-line-soft, #f0f0f3); scroll-margin-top: var(--msa-space-5, 24px); }
+html.msa .msa-notice-attachments h4 { margin: 0 0 var(--msa-space-1, 4px); color: var(--msa-ink, #1d1d1f); font: var(--msa-type-title, 600 16px/24px system-ui); }
+html.msa .msa-notice-attachments ul { margin: 0; padding: 0; list-style: none; }
+html.msa .msa-notice-attachments li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--msa-space-3, 12px);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--msa-line-soft, #f0f0f3);
+  font: var(--msa-type-body, 400 14px/22px system-ui);
+  overflow-wrap: anywhere;
+}
+html.msa .msa-notice-attachments li:last-child { border-bottom: 0; }
+html.msa .msa-notice-attachments button {
+  flex: none;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--msa-brand, #94070a);
+  font: var(--msa-type-body-strong, 500 14px/22px system-ui);
+  cursor: pointer;
+}
+html.msa .msa-notice-attachments button:hover { text-decoration: underline; text-underline-offset: 3px; }
+html.msa .msa-notice-attachments button:disabled { opacity: .5; cursor: default; }

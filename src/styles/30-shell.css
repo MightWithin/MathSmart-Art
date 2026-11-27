@@ -1,0 +1,220 @@
+/* 统一页头：一行导航，下方接一段渐变 */
+html.msa .msa-shell {
+  position: relative;
+  /* 页头和第一张卡片之间留 28px。 */
+  margin: 0 0 28px;
+  background: var(--msa-brand);
+  color: var(--msa-on-brand);
+  font: var(--msa-type-body);
+}
+/* 从北大红过渡到页面底色。色标按缓出曲线排布，画在后续内容的下面。 */
+html.msa .msa-shell::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(100% - 1px) 0 auto;
+  height: 96px;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    var(--msa-brand) 0%,
+    color-mix(in srgb, var(--msa-brand) 90%, transparent) 12%,
+    color-mix(in srgb, var(--msa-brand) 72%, transparent) 27%,
+    color-mix(in srgb, var(--msa-brand) 50%, transparent) 44%,
+    color-mix(in srgb, var(--msa-brand) 30%, transparent) 60%,
+    color-mix(in srgb, var(--msa-brand) 14%, transparent) 76%,
+    color-mix(in srgb, var(--msa-brand) 4%, transparent) 90%,
+    transparent 100%);
+}
+
+html.msa .msa-topbar__inner { box-sizing: border-box; width: var(--msa-page); margin-left: var(--msa-page-left); }
+
+/* 导航 */
+html.msa .msa-topbar__inner { display: flex; align-items: center; gap: var(--msa-space-2) var(--msa-space-4); min-height: 60px; padding-top: var(--msa-space-3); }
+html.msa .msa-brand {
+  flex: none;
+  margin-right: var(--msa-space-2);
+  color: var(--msa-on-brand);
+  font: var(--msa-type-heading);
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+html.msa .msa-nav { display: flex; flex: none; align-items: center; gap: var(--msa-space-1); margin-right: auto; }
+html.msa .msa-nav__link,
+html.msa .msa-account__trigger {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: var(--msa-control);
+  padding: 0 var(--msa-space-3);
+  border: 0;
+  border-radius: var(--msa-radius-s);
+  background: transparent;
+  color: var(--msa-on-brand-2);
+  font: var(--msa-type-body-strong);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--msa-ease), color var(--msa-ease);
+}
+html.msa .msa-nav__link[hidden] { display: none; }
+html.msa :is(.msa-nav__link, .msa-account__trigger):is(:hover, [aria-current], [aria-expanded="true"]),
+html.msa .msa-nav__group:is(:hover, .is-current) {
+  background: rgb(255 255 255 / .14);
+  color: var(--msa-on-brand);
+}
+html.msa .msa-nav__group { position: relative; display: flex; border-radius: var(--msa-radius-s); color: var(--msa-on-brand-2); transition: background var(--msa-ease); }
+html.msa .msa-nav__group .msa-nav__link { background: transparent; color: inherit; }
+html.msa .msa-nav__group--links .msa-nav__link { border: 0; cursor: pointer; }
+html.msa .msa-account__trigger--login::after { display: none; }
+
+/* 搜索 */
+html.msa .msa-search {
+  position: relative;
+  display: flex;
+  flex: 0 1 260px;
+  min-width: 0;
+  height: var(--msa-control);
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: var(--msa-radius-s);
+  background: rgb(255 255 255 / .14);
+  color: var(--msa-on-brand);
+  transition: background var(--msa-ease), color var(--msa-ease);
+}
+html.msa .msa-search[hidden] { display: none; }
+/* 聚焦时边框变实、底色加亮，不另画焦点框。 */
+html.msa .msa-search:focus-within { border-color: var(--msa-on-brand); background: rgb(255 255 255 / .22); }
+html.msa .msa-shell .msa-search input:is(:focus, :focus-visible) { outline: none; }
+html.msa .msa-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 var(--msa-space-3);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--msa-type-body);
+  -webkit-appearance: none;
+  appearance: none;
+}
+html.msa .msa-search input::placeholder { color: var(--msa-on-brand-2); opacity: 1; }
+html.msa .msa-search input::-webkit-search-cancel-button { display: none; }
+html.msa .msa-search button {
+  position: relative;
+  flex: none;
+  width: var(--msa-control);
+  padding: 0;
+  border: 0;
+  border-radius: 0 var(--msa-radius-s) var(--msa-radius-s) 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+html.msa .msa-search button::before,
+html.msa .msa-search button::after { content: ''; position: absolute; }
+html.msa .msa-search button::before { top: calc(50% - 7px); left: calc(50% - 7px); width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; }
+html.msa .msa-search button::after { top: calc(50% + 4px); left: calc(50% + 2px); width: 6px; height: 1.5px; background: currentColor; transform: rotate(45deg); }
+
+/* 账户 */
+html.msa .msa-account { position: relative; flex: none; }
+html.msa .msa-account[hidden] { display: none; }
+html.msa .msa-account__trigger { max-width: 180px; color: var(--msa-on-brand); }
+html.msa .msa-account__name { overflow: hidden; text-overflow: ellipsis; }
+html.msa .msa-account__trigger { display: inline-flex; align-items: center; gap: 6px; }
+html.msa .msa-account__icon { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+
+/* 弹出菜单 */
+html.msa .msa-popover {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  box-sizing: border-box;
+  min-width: 160px;
+  padding: var(--msa-space-1);
+  border: 1px solid var(--msa-line);
+  border-radius: var(--msa-radius-m);
+  background: var(--msa-surface);
+  box-shadow: var(--msa-shadow-pop);
+}
+html.msa .msa-popover[hidden] { display: none; }
+/* 盖住触发项与菜单之间的空隙，鼠标移过去时菜单不会收起。 */
+html.msa .msa-popover::before { content: ''; position: absolute; inset: -8px 0 auto; height: 8px; }
+html.msa .msa-account .msa-popover { right: 0; left: auto; }
+html.msa .msa-popover__item {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 7px var(--msa-space-3);
+  border: 0;
+  border-radius: var(--msa-radius-s);
+  background: transparent;
+  color: var(--msa-ink);
+  font: var(--msa-type-body);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+html.msa .msa-popover__item:is(:hover, [aria-current]) { background: var(--msa-brand-soft); color: var(--msa-brand); }
+html.msa .msa-popover__group { margin: 0; padding: 6px var(--msa-space-3) 2px; color: var(--msa-ink-3); font: var(--msa-type-caption); }
+
+/* 目录行右侧的切换：当前页面加下箭头，移入展开同级页面。无框文字，展开时加底色。 */
+html.msa .msa-switch { position: relative; flex: none; }
+html.msa .msa-switch[hidden] { display: none; }
+html.msa .msa-switch__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msa-space-2);
+  height: 32px;
+  margin: -4px calc(-1 * var(--msa-space-2)) -4px 0;
+  padding: 0 var(--msa-space-3);
+  border: 0;
+  border-radius: var(--msa-radius-s);
+  background: transparent;
+  color: var(--msa-ink-2);
+  font: var(--msa-type-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--msa-ease), color var(--msa-ease);
+}
+html.msa .msa-switch__trigger:is(:hover, [aria-expanded="true"]) { background: var(--msa-brand-soft); color: var(--msa-brand); }
+html.msa .msa-switch__trigger::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform var(--msa-ease), margin var(--msa-ease);
+}
+html.msa .msa-switch__trigger[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(225deg); }
+html.msa .msa-switch .msa-popover { right: calc(-1 * var(--msa-space-2)); left: auto; }
+html.msa .msa-popover__item--danger { margin-top: var(--msa-space-1); border-top: 1px solid var(--msa-line-soft); border-radius: 0 0 var(--msa-radius-s) var(--msa-radius-s); color: var(--msa-brand); }
+
+/* 一行放不下导航和搜索时换成三行：品牌和账户、导航、搜索。 */
+@media (max-width: 880px) {
+  html.msa .msa-topbar__inner { flex-wrap: wrap; padding: var(--msa-space-4) 0 var(--msa-space-2); }
+  html.msa .msa-brand { flex: 1; }
+  html.msa .msa-account { order: 1; }
+  html.msa .msa-nav {
+    order: 2;
+    flex: 0 0 100%;
+    min-width: 0;
+    margin-right: 0;
+    flex-wrap: wrap;
+  }
+  /* 导航不做横向滚动：滚动容器会让下拉脱离各自的导航项。下拉仍然贴在自己那一项下面；
+     友情链接在最右，下拉靠右对齐，免得伸出窗口。 */
+  html.msa .msa-nav__group--links .msa-popover { right: 0; left: auto; }
+  html.msa .msa-search { order: 3; flex: 0 0 100%; }
+  html.msa .msa-account__trigger { max-width: 132px; }
+}
+/* 很窄时导航项收紧一些，四项能排在一行里。 */
+@media (max-width: 400px) {
+  html.msa .msa-nav { gap: 0; }
+  html.msa .msa-nav :is(.msa-nav__link, .msa-nav__group > a) { padding-inline: var(--msa-space-2); }
+}

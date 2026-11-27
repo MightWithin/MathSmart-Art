@@ -1,0 +1,102 @@
+/* 原站控件：Element Plus 和站点自定义组件统一到设计变量。
+   站点样式是 Vue scoped 的 .类名[data-v-…]，这里需要 !important。 */
+
+/* 卡片 */
+html.msa .el-card,
+html.msa :is(.table-card, .stat-card, .filter-card, .list-card, .action-card, .form-card, .info-card,
+  .metric-card, .calendar-card, .search-card, .status-card, .student-card, .room-card, .filter-bar, .action-bar) {
+  border: 1px solid var(--msa-line) !important;
+  border-radius: var(--msa-radius-m) !important;
+  background: var(--msa-surface) !important;
+  box-shadow: var(--msa-shadow-card) !important;
+  transform: none !important;
+}
+html.msa .el-card__header { padding: 14px 20px !important; border-bottom: 1px solid var(--msa-line-soft) !important; }
+
+/* 按钮 */
+html.msa .el-button { border-radius: var(--msa-radius-s) !important; font-weight: 500; }
+html.msa .el-button--primary:not(.is-plain, .is-text, .is-link) {
+  border-color: var(--msa-brand) !important;
+  background: var(--msa-brand) !important;
+  color: var(--msa-on-brand) !important;
+}
+html.msa .el-button--primary:not(.is-plain, .is-text, .is-link, .is-disabled):is(:hover, :active) {
+  border-color: var(--msa-brand-strong) !important;
+  background: var(--msa-brand-strong) !important;
+}
+html.msa .el-button--primary.is-disabled:not(.is-plain, .is-text, .is-link) { opacity: .45; }
+/* 文字按钮（表格行内的操作等）不带底色和边框 */
+html.msa .el-button.is-link { height: auto !important; padding: 2px 4px !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html.msa .el-button--primary.is-link { color: var(--msa-brand) !important; }
+html.msa .el-button--success.is-link { color: var(--el-color-success-dark-2, #2f7d4f) !important; }
+html.msa .el-button--danger.is-link { color: var(--el-color-danger, #c0392b) !important; }
+html.msa .el-button.is-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+html.msa .el-button.is-round { border-radius: 999px !important; }
+html.msa .el-button.is-circle { border-radius: 50% !important; }
+
+/* 输入 */
+html.msa :is(.el-input__wrapper, .el-textarea__inner, .el-select__wrapper) {
+  border-radius: var(--msa-radius-s) !important;
+  box-shadow: 0 0 0 1px var(--msa-line) inset !important;
+}
+html.msa :is(.el-input__wrapper, .el-textarea__inner, .el-select__wrapper):hover { box-shadow: 0 0 0 1px var(--msa-ink-3) inset !important; }
+html.msa :is(.el-input__wrapper.is-focus, .el-select__wrapper.is-focused, .el-textarea__inner:focus) {
+  box-shadow: 0 0 0 1px var(--msa-brand) inset, 0 0 0 3px color-mix(in srgb, var(--msa-brand) 14%, transparent) !important;
+}
+
+/* 表格 */
+html.msa .el-table {
+  --el-table-border-color: var(--msa-line-soft);
+  --el-table-header-bg-color: var(--msa-surface-muted);
+  --el-table-row-hover-bg-color: var(--msa-brand-soft);
+  border-radius: var(--msa-radius-s);
+}
+html.msa .el-table th.el-table__cell {
+  background: var(--msa-surface-muted) !important;
+  color: var(--msa-ink-2) !important;
+  font: var(--msa-type-caption);
+  font-weight: 600 !important;
+}
+
+/* 弹窗、抽屉、弹出层 */
+html.msa .el-overlay { background-color: rgb(0 0 0 / .36) !important; }
+html.msa :is(.el-dialog, .el-message-box) { border-radius: var(--msa-radius-l) !important; box-shadow: var(--msa-shadow-pop) !important; }
+html.msa .el-dialog__title { font: var(--msa-type-heading) !important; color: var(--msa-ink); }
+html.msa :is(.el-popper.is-light, .el-dropdown__popper, .el-select__popper, .el-picker__popper) {
+  border: 1px solid var(--msa-line) !important;
+  border-radius: var(--msa-radius-m) !important;
+  box-shadow: var(--msa-shadow-pop) !important;
+}
+html.msa :is(.el-select-dropdown__item, .el-dropdown-menu__item) { margin: 0 4px; border-radius: var(--msa-radius-s); }
+html.msa :is(.el-message, .el-notification) {
+  border: 1px solid var(--msa-line) !important;
+  border-radius: var(--msa-radius-m) !important;
+  box-shadow: var(--msa-shadow-pop) !important;
+}
+
+/* 菜单 */
+html.msa .el-menu { margin: 0; padding-left: 0; border-right: 0 !important; background: transparent !important; list-style: none; }
+html.msa .el-menu--vertical:not(.el-menu--collapse) :is(.el-menu-item, .el-sub-menu__title) {
+  height: 40px;
+  margin: 2px 8px;
+  border-radius: var(--msa-radius-s);
+  line-height: 40px;
+}
+html.msa .el-menu-item.is-active { background: var(--msa-brand-soft) !important; color: var(--msa-brand) !important; font-weight: 500; }
+
+/* 标签、标签页、分页 */
+html.msa .el-tag { border-radius: var(--msa-radius-s) !important; }
+html.msa .el-tabs__item.is-active { font-weight: 600; }
+html.msa .el-tabs__nav-wrap::after { height: 1px !important; background: var(--msa-line-soft) !important; }
+html.msa .el-pagination.is-background :is(.el-pager li, .btn-prev, .btn-next) { border-radius: var(--msa-radius-s) !important; }
+html.msa .el-pagination.is-background .el-pager li.is-active { background: var(--msa-brand) !important; color: var(--msa-on-brand) !important; }
+
+/* 站点页头和辅助文字 */
+html.msa :is(.page-header, .page-head) {
+  padding-inline: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.msa :is(.description, .muted, .stat-label, .empty-state) { color: var(--msa-ink-3) !important; }
+html.msa .stat-value { color: var(--msa-ink) !important; font-variant-numeric: tabular-nums; }

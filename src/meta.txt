@@ -1,0 +1,20 @@
+// ==UserScript==
+// @name         MathSmart-Art
+// @namespace    https://github.com/guoguo/MathStupid
+// @version      0.4.1
+// @description  北大数院 MathSmart 门户布局、学术报告、公告阅读和附件下载
+// @author       guoguo
+// @match        https://mathsmart.pku.edu.cn/*
+// @match        http://portal.math.pku.edu.cn/*
+// @match        https://portal.math.pku.edu.cn/*
+// @run-at       document-start
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
+// @grant        GM_xmlhttpRequest
+// @grant        unsafeWindow
+// @connect      math.pku.edu.cn
+// @license      MIT
+// @updateURL    https://github.com/MightWithin/MathSmart-Art/releases/latest/download/mathsmart-art.user.js
+// @downloadURL  https://github.com/MightWithin/MathSmart-Art/releases/latest/download/mathsmart-art.user.js
+// ==/UserScript==

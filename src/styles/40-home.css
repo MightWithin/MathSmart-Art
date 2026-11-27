@@ -1,0 +1,207 @@
+/* 学生首页：左窄右宽两列（1:2）。左列是常用服务和待办事项，右列是三个通知栏目和学术报告。原站的两个分组容器不参与布局，各栏目直接成为栅格项。 */
+html.msa .student-container.msa-home {
+  box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-auto-flow: row;
+  gap: var(--msa-space-4) !important;
+  align-items: stretch;
+  width: var(--msa-page) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 0 var(--msa-page-left) !important;
+  padding: 0 0 var(--msa-space-7) !important;
+  overflow: visible !important;
+  background: transparent !important;
+  color: var(--msa-ink);
+  font: var(--msa-type-body);
+}
+html.msa .msa-home > :is(.top-section, .student-main-content) { display: contents !important; }
+html.msa .msa-home > :is(.top-section, .student-main-content) > * { grid-column: 1 / -1 !important; grid-row: auto !important; min-width: 0; margin: 0 !important; }
+html.msa.msa-on-home .floating-back-wrap { display: none !important; }
+
+/* 栏目位置。原站用很具体的选择器给每个栏目指定了行列，这里必须用 !important 盖掉；
+   各栏目的列和顺序写成变量，视图和断点只改变量。 */
+html.msa .msa-home [data-msa-section] {
+  --msa-col: 1;
+  --msa-order: 0;
+  display: flex !important;
+  flex-direction: column;
+  grid-column: var(--msa-col) !important;
+  grid-row: var(--msa-rows, auto / span 320) !important;
+  order: var(--msa-order) !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  align-self: start;
+}
+/* 左右两列按实际卡片高度独立排布。每张卡片的起始行和占用行数由 --msa-rows 指定。
+   通知列表和公告正文只有一张卡片，不用这种排法。 */
+html.msa .student-container.msa-home:not(.msa-home--board, .msa-home--detail) { grid-auto-rows: 1px; row-gap: 0 !important; }
+html.msa .msa-home:not(.msa-home--board, .msa-home--detail) :is(.msa-note, .welcome-banner) {
+  grid-column: 1 / -1 !important;
+  grid-row: var(--msa-rows, auto / span 60) !important;
+  align-self: start;
+}
+/* 今天：左列最上面一张小卡片。大字是第几周和星期几，下面一行日期和学期。 */
+html.msa .msa-home [data-msa-section="today"] { --msa-order: 0; align-items: center; padding: 28px 20px; text-align: center; }
+/* 「今天」是全站唯一比 20px 大的字：24px，居中，上下多留白。 */
+html.msa .msa-today__main { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 var(--msa-space-3); margin: 0; color: var(--msa-ink); font: 600 24px/32px var(--msa-font); }
+html.msa .msa-today__main strong { color: var(--msa-brand); font-weight: 600; }
+html.msa .msa-today__note { margin: var(--msa-space-2) 0 0; color: var(--msa-ink-3); font: var(--msa-type-caption); font-variant-numeric: tabular-nums; }
+html.msa .msa-home:is(.msa-home--searching, .msa-home--board, .msa-home--detail) [data-msa-section="today"] { display: none !important; }
+html.msa .msa-home [data-msa-section="services"] { --msa-order: 1; }
+html.msa .msa-home [data-msa-section="tasks"] { --msa-order: 2; }
+html.msa .msa-home [data-msa-section="academic"] { --msa-order: 1; --msa-col: 2; }
+html.msa .msa-home [data-msa-section="college"] { --msa-order: 2; --msa-col: 2; }
+html.msa .msa-home [data-msa-section="garden"] { --msa-order: 3; --msa-col: 2; }
+html.msa .msa-home [data-msa-section="seminars"] { --msa-order: 4; --msa-col: 2; }
+html.msa .msa-home [data-msa-section="announcement"] { --msa-order: 5; --msa-col: 2; }
+
+/* 欢迎横幅：账户入口移到页头后隐藏。 */
+html.msa .msa-home--account .welcome-banner { display: none !important; }
+html.msa .msa-home .welcome-banner { order: 0; }
+
+/* 卡片头部与内容 */
+html.msa .msa-home [data-msa-section] > .el-card__header { flex: none; padding: 14px 20px !important; }
+/* 内容区按自己的内容定高（flex: none）。写成 flex: 1 加 min-height: 0 时，Safari 会把卡片压到上一次排版留给它的高度，
+   通知行晚一步加载出来就全被裁掉。 */
+html.msa .msa-home [data-msa-section] > .el-card__body { flex: none; padding: 0 20px var(--msa-space-2) !important; overflow: visible !important; }
+html.msa .msa-home :is(.card-header-flex, .msa-seminars > .el-card__header) { display: flex; align-items: center; justify-content: space-between; gap: var(--msa-space-3); }
+html.msa .msa-home :is(.card-header-title, .services-title) { margin: 0 !important; color: var(--msa-ink) !important; font: var(--msa-type-title) !important; }
+html.msa .msa-more { flex: none; margin-left: auto; color: var(--msa-brand); font: var(--msa-type-body); text-decoration: none; white-space: nowrap; }
+html.msa .msa-more:hover { color: var(--msa-brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 通知行 */
+html.msa .msa-home .msa-row {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--msa-line-soft) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: pointer;
+}
+html.msa .msa-home .msa-row:last-child,
+html.msa .msa-home .msa-row:not(.msa-hidden):has(+ .msa-row.msa-hidden):not(:has(~ .msa-row:not(.msa-hidden))) { border-bottom: 0 !important; }
+/* 行高和通知页的列表一样：上下留白 11px 写在标题链接自己身上，不依赖原站外层的类名（原站这一层的类名会变）。
+   标题和日期所在的那一层排成一行、按基线对齐，自己不留白。 */
+html.msa .msa-home .msa-row :has(> .msa-row__link) { display: flex !important; align-items: baseline !important; gap: var(--msa-space-3) !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+html.msa .msa-home [data-msa-section] .msa-row .msa-row__link { padding: 11px 0; }
+html.msa .msa-home .msa-row :is(.notice-title-text, .notice-summary, .notice-date, .el-link, .el-tag) { display: none !important; }
+html.msa .msa-row__link { flex: 1; min-width: 0; color: var(--msa-ink); font: var(--msa-type-body); text-decoration: none; overflow-wrap: anywhere; }
+/* 首页三个通知栏目的标题只占一行，放不下的用省略号。 */
+html.msa .msa-home [data-msa-section] .msa-row__link { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.msa .msa-row:hover .msa-row__link { color: var(--msa-brand); }
+html.msa .msa-row__date { flex: none; margin: 0 !important; color: var(--msa-ink-3) !important; font: var(--msa-type-caption) !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 常用服务：两列三行，每项是图标加名称。图标沿用原站的，但统一成浅红底、北大红的 32px 方块；
+   各项不画框，悬停时加底色。原站把标题放在卡片内容里，这里排成和其他卡片一样的头部。 */
+html.msa .msa-home [data-msa-section="services"] > .el-card__body { padding: 0 var(--msa-space-3) var(--msa-space-3) !important; }
+html.msa .msa-home .services-title { margin: 0 calc(-1 * var(--msa-space-3)) var(--msa-space-3) !important; padding: 14px 20px !important; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .msa-home .service-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--msa-space-1) !important; margin: 0 !important; padding: 0 !important; }
+html.msa .msa-home .service-item {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: var(--msa-space-3);
+  width: auto !important;
+  height: auto !important;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: var(--msa-space-2) !important;
+  border: 0 !important;
+  border-radius: var(--msa-radius-s) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--msa-ink);
+  text-align: left !important;
+  transform: none !important;
+  cursor: pointer;
+  transition: background var(--msa-ease), color var(--msa-ease);
+}
+html.msa .msa-home .service-item:hover { background: var(--msa-brand-soft) !important; color: var(--msa-brand); }
+html.msa .msa-home .service-icon {
+  display: flex !important;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  border-radius: var(--msa-radius-s) !important;
+  background: var(--msa-brand-soft) !important;
+  color: var(--msa-brand) !important;
+  font-size: 18px !important;
+  transition: background var(--msa-ease);
+}
+html.msa .msa-home .service-icon * { color: inherit !important; }
+html.msa .msa-home .service-item:hover .service-icon { background: var(--msa-surface) !important; }
+html.msa .msa-home .service-name { margin: 0 !important; color: inherit !important; font: var(--msa-type-body) !important; overflow-wrap: anywhere; }
+
+/* 待办事项 */
+html.msa .msa-home [data-msa-section="tasks"] > .el-card__body { max-height: 320px; padding: 0 20px !important; overflow-y: auto !important; }
+html.msa .msa-home .todo-left-border { display: none !important; }
+/* 原站卡片里的按钮和标签用界面默认字号。 */
+html.msa .msa-home [data-msa-section] :is(.el-button, .el-link) { font-size: 14px !important; }
+html.msa .msa-home [data-msa-section] .el-tag { font-size: 12px !important; }
+html.msa .msa-home .todo-list-student { display: flex; flex-direction: column; gap: 0 !important; margin: 0; padding: 0 !important; }
+html.msa .msa-home :is(.todo-item-student, .todo-item) {
+  margin: 0 !important;
+  padding: var(--msa-space-3) 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--msa-line-soft) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html.msa .msa-home :is(.todo-item-student, .todo-item):last-child { border-bottom: 0 !important; }
+html.msa .msa-home :is(.todo-item-student, .todo-item) :is(h4, .todo-title-text) { margin: 0 !important; color: var(--msa-ink) !important; font: var(--msa-type-body-strong) !important; }
+html.msa .msa-home :is(.todo-item-student, .todo-item) :is(p, .todo-description) { margin: 2px 0 0 !important; color: var(--msa-ink-2) !important; font: var(--msa-type-body) !important; }
+html.msa .msa-home .todo-deadline { color: var(--msa-ink-3) !important; font: var(--msa-type-caption) !important; font-variant-numeric: tabular-nums; }
+
+/* 首页的待办和工作台是同一张卡片（.msa-todos），这里只调位置：占满左列，标题行和其他卡片一样，条目多了在卡片里滚动。 */
+html.msa .msa-home > .msa-todos { float: none; margin: 0; }
+html.msa .msa-home > .msa-todos > .msa-pagehead { flex: none; }
+html.msa .msa-home > .msa-todos > .msa-list { max-height: 320px; overflow-y: auto; }
+html.msa .msa-home > .msa-todos .msa-todo { flex-wrap: wrap; gap: var(--msa-space-1) var(--msa-space-3); }
+html.msa .msa-home > .msa-todos .msa-todo__main { flex-basis: 100%; }
+html.msa .msa-home > .msa-todos .msa-todo .msa-link { margin-left: auto; }
+html.msa .msa-home:is(.msa-home--board, .msa-home--detail) > .msa-todos { display: none !important; }
+
+/* 学术报告 */
+html.msa .msa-seminars ul { margin: 0; padding: 0; list-style: none; }
+html.msa .msa-seminar { padding: 11px 0; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .msa-seminar:last-child,
+html.msa .msa-seminar:not(.msa-hidden):not(:has(~ .msa-seminar:not(.msa-hidden))) { border-bottom: 0; }
+html.msa .msa-seminar__title { display: block; color: var(--msa-ink); font: var(--msa-type-body); text-decoration: none; overflow-wrap: anywhere; }
+html.msa .msa-seminar__title:hover { color: var(--msa-brand); }
+html.msa .msa-seminar__meta { display: flex; flex-wrap: wrap; gap: 0 var(--msa-space-3); margin: 2px 0 0; color: var(--msa-ink-3); font: var(--msa-type-caption); font-variant-numeric: tabular-nums; }
+
+/* 搜索时栏目通栏排列 */
+html.msa .msa-home.msa-home--searching [data-msa-section] { --msa-col: 1 / -1; }
+
+/* 搜索结果提示，占栅格顶部一行 */
+html.msa .msa-note { order: -1; margin: 0; padding: 10px 20px; color: var(--msa-ink-2); }
+html.msa .msa-note[hidden],
+html.msa .msa-home:is(.msa-home--board, .msa-home--detail) .msa-note { display: none; }
+
+/* 通知列表与正文视图 */
+html.msa .msa-home:is(.msa-home--board, .msa-home--detail) > :is(.top-section, .student-main-content) { display: none !important; }
+
+@media (max-width: 880px) {
+  html.msa .student-container.msa-home { grid-template-columns: minmax(0, 1fr); }
+  html.msa .msa-home.msa-home [data-msa-section] { --msa-col: 1; }
+  html.msa .msa-home.msa-home [data-msa-section="today"] { --msa-order: 0; }
+  html.msa .msa-home.msa-home [data-msa-section="services"] { --msa-order: 1; }
+  html.msa .msa-home.msa-home [data-msa-section="tasks"] { --msa-order: 2; }
+  html.msa .msa-home.msa-home [data-msa-section="academic"] { --msa-order: 3; }
+  html.msa .msa-home.msa-home [data-msa-section="college"] { --msa-order: 4; }
+  html.msa .msa-home.msa-home [data-msa-section="garden"] { --msa-order: 5; }
+  html.msa .msa-home.msa-home [data-msa-section="seminars"] { --msa-order: 6; }
+}

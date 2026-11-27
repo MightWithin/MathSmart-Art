@@ -1,0 +1,76 @@
+/* 页面基础 */
+/* 底色画在 html 上，body 和 #app 透明：页头下方的渐变排在内容之后（z-index: -1），
+   原站给 html、body、#app 都设了底色，任何一层不透明都会把渐变盖住。 */
+html.msa { background: var(--msa-bg) !important; }
+html.msa body {
+  margin: 0;
+  background: transparent !important;
+  color: var(--msa-ink);
+  font-family: var(--msa-font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html.msa:is(.msa-on-home, .msa-on-native) #app { background: transparent !important; }
+
+html.msa ::selection { background: color-mix(in srgb, var(--msa-brand) 16%, transparent); }
+
+html.msa * { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / .2) transparent; }
+
+/* 状态类。重复选择器是为了压过各组件自己带 !important 的 display。 */
+html.msa .msa-hidden.msa-hidden.msa-hidden.msa-hidden,
+html.msa [class*="msa-x-"][class][class][class] { display: none !important; }
+
+/* 文字按钮与链接 */
+html.msa .msa-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--msa-brand);
+  font: var(--msa-type-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+html.msa .msa-link:hover { color: var(--msa-brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 标签 */
+html.msa .msa-badge {
+  flex: none;
+  padding: 0 6px;
+  border-radius: var(--msa-radius-s);
+  background: var(--msa-brand-soft);
+  color: var(--msa-brand);
+  font: var(--msa-type-caption);
+  white-space: nowrap;
+}
+
+/* 加载、空态和出错提示 */
+html.msa .msa-status { margin: 0; padding: var(--msa-space-4) 0; color: var(--msa-ink-2); font: var(--msa-type-body); }
+html.msa .msa-status .msa-link { margin-left: var(--msa-space-2); }
+
+/* 焦点环 */
+html.msa :is(.msa-shell, .msa-home, .msa-card) :is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--msa-brand);
+  outline-offset: 2px;
+}
+html.msa .msa-shell :is(a, button, input, [tabindex]):focus-visible { outline-color: var(--msa-on-brand); }
+html.msa .msa-shell .msa-popover :is(a, button):focus-visible { outline-color: var(--msa-brand); outline-offset: -2px; }
+/* 标题只在切换页面时由脚本聚焦，供读屏定位，不画焦点环。 */
+html.msa .msa-card .msa-pagehead .msa-pagehead__title:is(:focus, :focus-visible) { outline: none; }
+
+/* 换页时的等待：脚本把页面排好之前内容不露出，中间显示「加载中」。
+   页头留着不动。文字晚 0.2 秒才出现，加载快的时候看不到它。 */
+/* 只是看不见，不拦点击：万一等待没有及时结束，页面也还能操作。 */
+html.msa.msa-wait #app > :not(.msa-shell) { opacity: 0 !important; }
+html.msa.msa-wait::before {
+  content: '加载中…';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  color: var(--msa-ink-3);
+  font: var(--msa-type-body);
+  animation: msa-wait-in .2s .2s both;
+}
+@keyframes msa-wait-in { from { opacity: 0; } }

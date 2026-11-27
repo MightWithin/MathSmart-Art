@@ -1,0 +1,97 @@
+/* 设计变量。取值与用途见项目根目录的 DESIGN.md。 */
+html.msa:root {
+  /* 颜色 */
+  --msa-brand: #94070a;
+  --msa-brand-strong: #7a0508;
+  --msa-brand-soft: #faf0f0;
+  --msa-brand-line: #e8c7c8;
+  --msa-bg: #f5f5f7;
+  --msa-surface: #ffffff;
+  --msa-surface-muted: #fafafb;
+  --msa-line: #e6e6eb;
+  --msa-line-soft: #f0f0f3;
+  --msa-ink: #1d1d1f;
+  --msa-ink-2: #55555c;
+  --msa-ink-3: #8a8a91;
+  --msa-on-brand: #ffffff;
+  --msa-on-brand-2: rgb(255 255 255 / .78);
+  --msa-success: #1e8e4e;
+  --msa-warning: #b76e00;
+  --msa-danger: #c62828;
+
+  /* 字体与字号 */
+  --msa-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --msa-type-caption: 400 12px/20px var(--msa-font);
+  --msa-type-body: 400 14px/22px var(--msa-font);
+  --msa-type-body-strong: 500 14px/22px var(--msa-font);
+  --msa-type-reading: 400 14px/26px var(--msa-font);
+  --msa-type-title: 600 16px/24px var(--msa-font);
+  --msa-type-heading: 600 20px/28px var(--msa-font);
+  --msa-type-display: 600 24px/32px var(--msa-font);
+
+  /* 间距、圆角、层次 */
+  --msa-space-1: 4px;
+  --msa-space-2: 8px;
+  --msa-space-3: 12px;
+  --msa-space-4: 16px;
+  --msa-space-5: 24px;
+  --msa-space-6: 32px;
+  --msa-space-7: 48px;
+  --msa-radius-s: 8px;
+  --msa-radius-m: 12px;
+  --msa-radius-l: 16px;
+  --msa-shadow-card: 0 1px 2px rgb(0 0 0 / .05);
+  --msa-shadow-pop: 0 8px 24px rgb(0 0 0 / .12);
+  --msa-ease: .15s ease;
+
+  /* 版心 */
+  --msa-gutter: clamp(16px, 4vw, 32px);
+  /* 版心按窗口宽度（100vw，含滚动条）计算并定位。这样页面有没有滚动条，版心都在同一个位置；
+     页头的红色照常铺满可用宽度，不需要为滚动条预留一条空白。 */
+  --msa-page: min(1120px, calc(100vw - var(--msa-gutter) - var(--msa-gutter)));
+  --msa-page-left: calc((100vw - var(--msa-page)) / 2);
+  --msa-control: 36px;
+
+  /* 原站自己的主题变量 */
+  --theme-color: var(--msa-brand);
+  --theme-color-rgb: 148, 7, 10;
+  --theme-color-dark: var(--msa-brand-strong);
+  --primary: var(--msa-brand);
+  --app-table-hover-bg: var(--msa-brand-soft);
+  --app-table-stripe-bg: var(--msa-surface-muted);
+
+  /* Element Plus */
+  --el-color-primary: var(--msa-brand);
+  --el-color-primary-rgb: 148, 7, 10;
+  --el-color-primary-light-3: color-mix(in srgb, var(--msa-brand) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--msa-brand) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--msa-brand) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--msa-brand) 20%, white);
+  --el-color-primary-light-9: var(--msa-brand-soft);
+  --el-color-primary-dark-2: var(--msa-brand-strong);
+  --el-color-success: var(--msa-success);
+  --el-color-warning: var(--msa-warning);
+  --el-color-danger: var(--msa-danger);
+  --el-color-error: var(--msa-danger);
+  --el-color-info: var(--msa-ink-3);
+  --el-font-family: var(--msa-font);
+  --el-font-size-base: 14px;
+  --el-text-color-primary: var(--msa-ink);
+  --el-text-color-regular: var(--msa-ink-2);
+  --el-text-color-secondary: var(--msa-ink-3);
+  --el-text-color-placeholder: var(--msa-ink-3);
+  --el-bg-color-page: var(--msa-bg);
+  --el-bg-color: var(--msa-surface);
+  --el-bg-color-overlay: var(--msa-surface);
+  --el-fill-color-light: var(--msa-bg);
+  --el-fill-color-lighter: var(--msa-surface-muted);
+  --el-border-color: var(--msa-line);
+  --el-border-color-light: var(--msa-line);
+  --el-border-color-lighter: var(--msa-line-soft);
+  --el-border-radius-base: var(--msa-radius-s);
+  --el-border-radius-small: var(--msa-radius-s);
+  --el-border-radius-round: 999px;
+  --el-box-shadow-light: var(--msa-shadow-card);
+  --el-box-shadow: var(--msa-shadow-pop);
+  --el-transition-duration: .15s;
+}

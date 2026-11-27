@@ -1,0 +1,643 @@
+/* 工作台与业务页。内容仍是原站的，这里把它排进设计规范的版式。 */
+
+/* 工作台：脚本生成的一张卡片，平台筛选、常用和全部模块 */
+/* 工作台两张卡片：我的待办、应用导航。和其他页面同宽。 */
+html.msa .msa-todos { width: var(--msa-page); margin: 0 0 var(--msa-space-4) var(--msa-page-left); }
+html.msa .msa-todos > :is(.msa-status, .msa-list) { margin-inline: 20px; }
+html.msa .msa-todo { display: flex; align-items: baseline; gap: var(--msa-space-3); padding: 11px 0; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .msa-todo:last-child { border-bottom: 0; }
+html.msa .msa-todo__main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+html.msa .msa-todo__title { color: var(--msa-ink); font: var(--msa-type-body); overflow-wrap: anywhere; }
+html.msa .msa-todo__desc { color: var(--msa-ink-3); font: var(--msa-type-caption); overflow-wrap: anywhere; }
+html.msa .msa-todo .msa-link { flex: none; }
+@media (max-width: 520px) {
+  html.msa .msa-todo { flex-wrap: wrap; gap: var(--msa-space-1) var(--msa-space-3); }
+  html.msa .msa-todo__main { flex-basis: 100%; }
+  html.msa .msa-todo .msa-link { margin-left: auto; }
+}
+html.msa .msa-wb { width: var(--msa-page); margin: 0 0 var(--msa-space-7) var(--msa-page-left); padding: 0 0 20px; }
+html.msa .msa-wb > :is(.msa-tiles, .msa-status) { margin-inline: 20px; }
+html.msa .msa-wb > .msa-tiles { margin-top: 20px; }
+/* 窗口够宽时左窄右宽两列（1:2，和首页一致）：左边我的待办，右边应用导航。待办的每一项改成上下排。 */
+@media (min-width: 960px) {
+  html.msa .msa-todos { float: left; width: calc((var(--msa-page) - var(--msa-space-4)) / 3); margin-bottom: var(--msa-space-7); }
+  html.msa .msa-todos + .msa-wb { width: calc((var(--msa-page) - var(--msa-space-4)) * 2 / 3); margin-left: calc(var(--msa-page-left) + (var(--msa-page) - var(--msa-space-4)) / 3 + var(--msa-space-4)); }
+  html.msa .msa-todo { flex-wrap: wrap; gap: var(--msa-space-1) var(--msa-space-3); }
+  html.msa .msa-todo__main { flex-basis: 100%; }
+  html.msa .msa-todo .msa-link { margin-left: auto; }
+}
+/* 筛选：一行无框文字，选中的加底色。 */
+html.msa .msa-chips { display: flex; flex-wrap: wrap; gap: var(--msa-space-1); margin: var(--msa-space-3) var(--msa-space-2); }
+html.msa .msa-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  text-decoration: none;
+  padding: 0 var(--msa-space-3);
+  border: 0;
+  border-radius: var(--msa-radius-s);
+  background: transparent;
+  color: var(--msa-ink-2);
+  font: var(--msa-type-body);
+  cursor: pointer;
+  transition: background var(--msa-ease), color var(--msa-ease);
+}
+html.msa .msa-chip:hover { color: var(--msa-brand); }
+html.msa .msa-chip:is([aria-pressed="true"], [aria-current]) { background: var(--msa-brand-soft); color: var(--msa-brand); font-weight: 500; }
+/* 所有方块一样高：取其中最高的那个（名称换成两行的）。 */
+html.msa .msa-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); grid-auto-rows: 1fr; gap: var(--msa-space-3); }
+@media (max-width: 520px) { html.msa .msa-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--msa-space-2); } }
+html.msa .msa-tile {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--msa-line);
+  border-radius: var(--msa-radius-s);
+  background: var(--msa-surface);
+  transition: border-color var(--msa-ease), background var(--msa-ease);
+}
+html.msa .msa-tile:is(:hover, :focus-within) { border-color: var(--msa-brand-line); background: var(--msa-brand-soft); }
+html.msa .msa-tile__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--msa-space-3);
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--msa-space-2) 0 var(--msa-space-2) var(--msa-space-3);
+  border: 0;
+  border-radius: var(--msa-radius-s);
+  background: none;
+  color: var(--msa-ink);
+  text-align: left;
+  cursor: pointer;
+}
+/* 图标和首页常用服务的一样：32px 的浅红方块，里面是北大红的图标；方块悬停时变白。 */
+html.msa .msa-tile__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--msa-radius-s); background: var(--msa-brand-soft); color: var(--msa-brand); transition: background var(--msa-ease); }
+html.msa .msa-tile__icon svg { width: 18px; height: 18px; }
+html.msa .msa-tile:is(:hover, :focus-within) .msa-tile__icon { background: var(--msa-surface); }
+html.msa .msa-tile__name { min-width: 0; font: var(--msa-type-body); overflow-wrap: anywhere; }
+html.msa .msa-tile:hover .msa-tile__name { color: var(--msa-brand); }
+html.msa .msa-tile__star {
+  flex: none;
+  width: var(--msa-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--msa-radius-s);
+  background: none;
+  color: var(--msa-ink-3);
+  font: 16px/1 var(--msa-font);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--msa-ease), color var(--msa-ease);
+}
+html.msa .msa-tile__star::before { content: '☆'; }
+html.msa .msa-tile__star[aria-pressed="true"]::before { content: '★'; }
+html.msa .msa-tile__star[aria-pressed="true"] { color: var(--msa-brand); opacity: 1; }
+html.msa .msa-tile:hover .msa-tile__star,
+html.msa .msa-tile__star:focus-visible { opacity: 1; }
+html.msa .msa-tile__star:hover { color: var(--msa-brand); }
+@media (hover: none) { html.msa .msa-tile__star { opacity: 1; } }
+
+/* 读不出模块时保留原站工作台的版面 */
+html.msa .msa-workbench :is(.systems-section, .systems-content, .quick-access-section, .quick-access-container) {
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.msa .msa-workbench-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
+  gap: var(--msa-space-4) !important;
+}
+
+/* ---------- 业务页：一张卡片 ----------
+   上面是标题（脚本生成的 .msa-pagehead--bar），业务自己的菜单在标题行右侧的切换里；下面是内容。
+   标题和原站容器是相邻的两个元素，拼成一张卡片：标题只留上圆角，容器只留下圆角。 */
+html.msa.msa-on-native .msa-pagehead--bar {
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--msa-line-soft);
+  border-radius: var(--msa-radius-m) var(--msa-radius-m) 0 0;
+  box-shadow: none;
+}
+html.msa.msa-on-native #app > :is(.msa-native, .msa-native-body):not(.msa-x-workbench) {
+  box-sizing: border-box;
+  width: var(--msa-page) !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 0 var(--msa-page-left) !important;
+  padding: 0 !important;
+  border: 1px solid var(--msa-line);
+  border-top: 0;
+  border-radius: 0;
+  background: var(--msa-surface) !important;
+  color: var(--msa-ink);
+  font: var(--msa-type-body);
+}
+html.msa.msa-on-native #app > :is(.msa-native, .msa-native-body):not(.msa-x-workbench):last-of-type,
+html.msa.msa-on-native #app > :is(.msa-native, .msa-native-body):not(.msa-x-workbench):not(:has(~ :is(.msa-native, .msa-native-body):not([class*="msa-x-"]))) {
+  margin-bottom: var(--msa-space-7) !important;
+  border-radius: 0 0 var(--msa-radius-m) var(--msa-radius-m);
+  box-shadow: var(--msa-shadow-card);
+}
+html.msa .msa-native .msa-hidden { display: none !important; }
+
+/* 原站页头整行不显示：返回和账户入口在统一页头里，侧栏开关和面包屑不再需要。 */
+html.msa.msa-on-native .msa-native-body > .header { display: none !important; }
+
+/* 下半部分：左菜单、右内容 */
+html.msa.msa-on-native .msa-native-body > :is(.main-content, .shell-body) {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+html.msa.msa-on-native .msa-native-body > :is(.main-content, .shell-body) > :is(.sidebar, .side-menu) {
+  position: static !important;
+  box-sizing: border-box;
+  flex: 0 0 200px;
+  width: 200px !important;
+  height: auto !important;
+  padding: var(--msa-space-3) var(--msa-space-2);
+  overflow: visible !important;
+  border: 0;
+  border-right: 1px solid var(--msa-line-soft);
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html.msa.msa-on-native .msa-native-body > :is(.main-content, .shell-body) > :is(.content-wrapper, .main-content) {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+html.msa.msa-on-native .msa-native-body .content-inner { margin: 0 !important; padding: 0 !important; }
+
+/* 内容区里原站的页面容器：去掉按整屏算的最小高度、灰底和重复的内边距。 */
+html.msa.msa-on-native .msa-native-body :is(.content-wrapper, .content-inner, .shell-body > .main-content) > :not(.el-overlay, .el-card, .el-alert, .el-table, .el-tabs),
+html.msa.msa-on-native .msa-native-body .page-container {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+/* 按窗口高度定高、自己带滚动条的区块改为随内容展开，整页只留一个滚动条。 */
+html.msa.msa-on-native .msa-native-body :is(.card-view-layout, .room-cards, .progress-layout, .progress-panel, .progress-scroll, .me-tabs .el-tabs__content) {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* 内容里的原站卡片已经在一张卡片里了，不再套阴影；筛选和操作栏不画边框。 */
+html.msa.msa-on-native :is(.msa-native, .msa-native-body) :is(.el-card, .table-card, .stat-card, .list-card, .form-card, .info-card, .room-card, .status-card) {
+  border-radius: var(--msa-radius-s) !important;
+  box-shadow: none !important;
+}
+html.msa.msa-on-native :is(.msa-native, .msa-native-body) :is(.filter-bar, .filter-card, .search-card, .action-bar, .action-card, .activity-filters) {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.msa.msa-on-native :is(.msa-native, .msa-native-body) :is(.filter-card, .search-card, .action-bar, .action-card) > .el-card__body { padding: 0 !important; }
+html.msa.msa-on-native :is(.msa-native, .msa-native-body) :is(.page-header, .page-head) { margin: 0 0 var(--msa-space-4) !important; padding: 0 !important; }
+html.msa.msa-on-native :is(.msa-native, .msa-native-body) :is(.page-title, .section-title) { color: var(--msa-ink) !important; font: var(--msa-type-title) !important; }
+
+/* 预约总览：筛选和周切换两行不画框；日程表横竖都可能超出，保留自己的滚动区，高度不超过一屏。 */
+html.msa.msa-on-native .msa-native-body :is(.overview-shell > .topbar, .schedule-toolbar) {
+  flex-wrap: wrap;
+  gap: var(--msa-space-2) var(--msa-space-4) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.msa.msa-on-native .msa-native-body .overview-shell .topbar-actions { flex-wrap: wrap; justify-content: flex-start; gap: var(--msa-space-2); }
+html.msa.msa-on-native .msa-native-body .schedule-toolbar .legend { flex-wrap: wrap; gap: var(--msa-space-1) var(--msa-space-3); color: var(--msa-ink-3); font: var(--msa-type-caption); white-space: nowrap; }
+html.msa.msa-on-native .msa-native-body .schedule-grid { height: auto !important; max-height: calc(100vh - 2 * var(--msa-space-4)) !important; border-radius: var(--msa-radius-s); }
+html.msa.msa-on-native .msa-native-body .el-card.content-card { min-height: 0 !important; }
+
+/* ---------- 活动室预约 ---------- */
+html.msa .msa-rooms { display: flex; flex-direction: column; gap: var(--msa-space-3); color: var(--msa-ink); font: var(--msa-type-body); }
+html.msa .msa-rooms .msa-status { margin: 0; }
+html.msa .msa-rooms__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--msa-space-2) var(--msa-space-4); }
+html.msa .msa-rooms__body { display: flex; flex-direction: column; gap: var(--msa-space-3); }
+html.msa .msa-rooms__body[hidden] { display: none; }
+html.msa .msa-rooms__weeks[hidden] { display: none; }
+html.msa .msa-rooms__weeks { display: flex; align-items: center; gap: var(--msa-space-2); }
+html.msa .msa-rooms__modes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--msa-space-1); }
+html.msa .msa-rooms__week { min-width: 136px; color: var(--msa-ink-2); font: var(--msa-type-body); font-variant-numeric: tabular-nums; text-align: center; }
+/* 两个下拉用目录行右侧那种切换的样子；当前用的那个带底色。菜单可以滚动，所以紧贴按钮、不留缝。 */
+html.msa .msa-rooms__modes .msa-switch__trigger { margin: 0; }
+html.msa .msa-rooms__modes .msa-switch.is-active .msa-switch__trigger { background: var(--msa-brand-soft); color: var(--msa-brand); font-weight: 500; }
+html.msa .msa-rooms__modes .msa-popover { top: 100%; right: auto; left: 0; max-height: min(420px, 60vh); overflow-y: auto; }
+/* 换周：两个小方按钮夹着这一周的起止日期。 */
+html.msa .msa-rooms__step { width: 32px; height: 32px; padding: 0; border: 1px solid var(--msa-line); border-radius: var(--msa-radius-s); background: var(--msa-surface); color: var(--msa-ink-2); font: 16px/1 var(--msa-font); cursor: pointer; }
+html.msa .msa-rooms__step:hover:not(:disabled) { border-color: var(--msa-brand-line); color: var(--msa-brand); }
+html.msa .msa-rooms__step:disabled { opacity: .4; cursor: default; }
+/* 表格竖向完整显示，不在里面滚；列多了横向滚。列宽按「这块区域放七列」算，两种看法的列一样宽。 */
+html.msa .msa-rooms__scroll {
+  container-type: inline-size;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--msa-line);
+  border-radius: var(--msa-radius-s);
+}
+html.msa .msa-rooms__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--msa-space-1) var(--msa-space-3); font: var(--msa-type-caption); }
+html.msa .msa-rooms__legend > span { display: inline-flex; gap: var(--msa-space-1); align-items: center; white-space: nowrap; }
+html.msa .msa-rooms__legend > span::before {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--msa-line);
+  border-radius: var(--msa-space-1);
+  background: var(--msa-surface);
+  content: '';
+}
+html.msa .msa-rooms__legend .msa-rooms__legend-busy::before { border-color: var(--msa-brand-line); background: var(--msa-brand-soft); }
+html.msa .msa-rooms__legend .msa-rooms__legend-off::before { background: var(--msa-surface-muted); }
+html.msa .msa-rooms__legend .msa-rooms__legend-picked::before { border-color: var(--msa-brand); background: var(--msa-brand); }
+html.msa .msa-rooms__hint { margin: 0; color: var(--msa-ink-3); font: var(--msa-type-caption); }
+html.msa .msa-rooms__code { color: var(--msa-ink); font: var(--msa-type-body-strong); font-variant-numeric: tabular-nums; }
+
+/* 两种视图共用同一张带固定表头和时段列的表。 */
+html.msa .msa-daygrid {
+  display: grid;
+  /* 列宽：七列以内铺满；更多列时尽量全放下，放不下才横向滚动，这时每列 80px。
+     时段列至少 96px，并且不比后面的列窄：后面的列宽过 96px 时，时段列和它们等宽。 */
+  --msa-fit: max(7, var(--msa-cols));
+  --msa-room-col: max(80px, min(calc((100cqw - 96px) / var(--msa-fit)), calc(100cqw / (var(--msa-fit) + 1))));
+  grid-template-columns: max(96px, var(--msa-room-col)) repeat(var(--msa-cols), var(--msa-room-col));
+  grid-template-rows: auto repeat(var(--msa-rows), 18px);
+  width: max-content;
+  min-width: 100%;
+  font: var(--msa-type-caption);
+}
+html.msa .msa-daygrid > * { box-sizing: border-box; min-width: 0; }
+html.msa .msa-daygrid__corner,
+html.msa .msa-daygrid__head { position: sticky; top: 0; z-index: 3; padding: 6px var(--msa-space-1); border-bottom: 1px solid var(--msa-line); background: var(--msa-surface-muted); color: var(--msa-ink-2); font-weight: 600; text-align: center; }
+html.msa .msa-daygrid__corner { left: 0; z-index: 4; display: flex; align-items: center; justify-content: center; color: var(--msa-ink); font: var(--msa-type-body-strong); }
+html.msa .msa-daygrid__head { display: flex; flex-direction: column; align-items: center; justify-content: center; border-left: 1px solid var(--msa-line-soft); white-space: nowrap; }
+html.msa .msa-daygrid__head.is-current { background: var(--msa-brand-soft); }
+html.msa .msa-daygrid__head.is-current .msa-rooms__code { color: var(--msa-brand); }
+html.msa .msa-daygrid__heading-note { max-width: 100%; overflow: hidden; color: var(--msa-ink-3); font-weight: 400; text-overflow: ellipsis; }
+html.msa .msa-daygrid__hour { position: sticky; left: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 0; border-bottom: 1px solid var(--msa-line-soft); background: var(--msa-surface); color: var(--msa-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+html.msa .msa-daygrid__free { padding: 0; border: 0; border-bottom: 1px solid var(--msa-line-soft); border-left: 1px solid var(--msa-line-soft); border-radius: 0; background: var(--msa-surface); color: var(--msa-ink-2); font: var(--msa-type-caption); cursor: pointer; transition: background var(--msa-ease); }
+html.msa .msa-daygrid__free:hover { background: var(--msa-brand-soft); }
+html.msa .msa-daygrid__cell { border-bottom: 1px solid var(--msa-line-soft); border-left: 1px solid var(--msa-line-soft); background: var(--msa-surface); }
+html.msa .msa-daygrid__free:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--msa-brand); outline-offset: -2px; }
+html.msa .msa-daygrid__off { display: flex; align-items: center; justify-content: center; padding: 0 var(--msa-space-1); overflow: hidden; border-bottom: 1px solid var(--msa-line-soft); border-left: 1px solid var(--msa-line-soft); background: var(--msa-surface-muted); color: var(--msa-ink-3); text-overflow: ellipsis; white-space: nowrap; }
+/* 圆角色块：已有的预约是浅红底，已选是北大红底。盖在底格上，跨几格就是几格高。
+   按教室查看里两行字：预约人（加粗）和事由；放不下省略，悬停看全。 */
+html.msa .msa-daygrid__busy {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 3px 3px 4px;
+  padding: 0 var(--msa-space-2);
+  overflow: hidden;
+  border: 1px solid var(--msa-brand-line);
+  border-radius: var(--msa-radius-s);
+  background: var(--msa-brand-soft);
+  color: var(--msa-brand);
+  font: var(--msa-type-caption);
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+html.msa .msa-daygrid__busy > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+html.msa .msa-daygrid__busy > strong { font-weight: 500; }
+html.msa .msa-daygrid__busy > span { color: var(--msa-ink-2); }
+/* 已选的色块不挡点击：点它就是点下面的格子，取消选中。 */
+html.msa .msa-daygrid__busy--picked { border-color: var(--msa-brand); background: var(--msa-brand); color: var(--msa-on-brand); font-weight: 500; pointer-events: none; }
+
+
+/* 按教室查看：原站的快速预约页。上面一行活动室信息，中间时段表占满宽度，表单在表的下方。 */
+html.msa.msa-on-native .msa-native-body .quick-book-page > .el-card { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-page > .el-card > .el-card__body { padding: 0 !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-page .msa-rooms { margin-bottom: var(--msa-space-3); }
+/* 站点有的版本把表单外面这层排成两栏的 grid（左边原来的时段表、右边表单）。时段表已经藏掉，这层一律改回单栏，表单占满。 */
+html.msa.msa-on-native .msa-native-body .quick-book-page .booking-main-grid { display: block !important; width: auto !important; margin: 0 !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-page .booking-main-grid > .el-col { display: block; flex: none !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-page .booking-main-grid > .el-col.msa-x-rooms, html.msa.msa-on-native .msa-native-body .quick-book-page .booking-main-grid > .booking-schedule-column { display: none !important; }
+/* 表单里的字号：标签、输入的内容、状态文字、按钮都是 14px；只有校验提示和字数是 12px。 */
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item { margin-bottom: var(--msa-space-4); }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__label { height: auto; margin-bottom: var(--msa-space-1) !important; padding: 0 !important; color: var(--msa-ink) !important; font: var(--msa-type-body) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form :is(.el-input__inner, .el-textarea__inner) { color: var(--msa-ink); font: var(--msa-type-body) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-input__wrapper { box-sizing: border-box; min-height: var(--msa-control); }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__error { position: static; padding-top: 2px; font: var(--msa-type-caption) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-input__count { font: var(--msa-type-caption) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__content > .el-button { height: var(--msa-control) !important; padding: 0 var(--msa-space-4) !important; font: var(--msa-type-body-strong) !important; }
+/* 共同预定人：做成一个输入框的样子（36px 起、8px 圆角，悬停和聚焦时边框变化和输入框一样）。
+   框里左边是已选的人（浅红小标签，点 × 去掉），没选时是灰色的「未选择共同预定人」，像输入框的占位文字；
+   右端一个不带边框的加号。加号的可点范围铺满整个框，点框里任何空白处都是选人；标签浮在它上面，× 仍然可点。 */
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__content > div[style*="border"] {
+  position: relative;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: var(--msa-space-1) 6px;
+  min-height: var(--msa-control);
+  padding: 3px var(--msa-space-1) !important;
+  border: 1px solid var(--msa-line) !important;
+  border-radius: var(--msa-radius-s) !important;
+  background: var(--msa-surface) !important;
+  cursor: pointer;
+  transition: border-color var(--msa-ease), box-shadow var(--msa-ease);
+}
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__content > div[style*="border"]:hover { border-color: var(--msa-ink-3) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__content > div[style*="border"]:focus-within { border-color: var(--msa-brand) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--msa-brand) 14%, transparent); }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__content > div[style*="border"] > div:not(.attendee-tags) { display: contents !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__content > div[style*="border"] span[style] { margin-left: 7px; color: var(--msa-ink-3) !important; font: var(--msa-type-body) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .attendee-tags { display: contents; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .attendee-tags .el-tag { position: relative; z-index: 1; order: -1; height: 28px; margin: 0 !important; padding: 0 var(--msa-space-2); border: 0 !important; border-radius: 6px !important; background: var(--msa-brand-soft) !important; color: var(--msa-brand) !important; font: var(--msa-type-body); cursor: default; }
+/* 加号按钮里附带的「(可选至多 10 人)」也不显示。 */
+html.msa.msa-on-native .msa-native-body .quick-book-form .msa-plus span[style] { display: none !important; }
+/* 「参与人员」框里的「空间容量：10 人 | 当前共：1 人」一行不显示。 */
+html.msa.msa-on-native .msa-native-body .quick-book-form .capacity-info { display: none !important; }
+/* 标签里姓名前的表情符号不要。 */
+html.msa.msa-on-native .msa-native-body .quick-book-form .attendee-tags .el-tag__content > span:first-child { display: none; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .attendee-tags .el-tag__close { margin-left: var(--msa-space-1); color: var(--msa-brand) !important; cursor: pointer; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .attendee-tags .el-tag__close:hover { background: var(--msa-brand) !important; color: var(--msa-on-brand) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .msa-plus { position: static; order: 2; flex: none; width: 28px !important; height: 28px !important; margin: 0 0 0 auto !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--msa-ink-3) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .msa-plus::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__content > div[style*="border"]:hover .msa-plus { color: var(--msa-brand) !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .msa-plus:focus-visible { outline: 0; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .msa-plus > span { display: inline-flex; align-items: center; justify-content: center; font-size: 0 !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .msa-plus .el-icon { margin: 0 !important; font-size: 16px !important; }
+
+/* 按教室查看：窗口够宽时左右两栏，左边时段表（宽），右边预约表单（窄，320px，滚动时停在顶部）。
+   工具行横跨两栏。表单在窄栏里一列排下来。 */
+@media (min-width: 1100px) {
+  html.msa.msa-on-native .msa-native-body .quick-book-page { display: grid !important; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 20px; align-items: start; }
+  html.msa.msa-on-native .msa-native-body .quick-book-page > .msa-rooms { display: contents; }
+  html.msa.msa-on-native .msa-native-body .quick-book-page > .msa-rooms > :is(.msa-rooms__bar, .msa-status) { grid-column: 1 / -1; margin-bottom: var(--msa-space-3) !important; }
+  html.msa.msa-on-native .msa-native-body .quick-book-page > .msa-rooms > .msa-rooms__body { grid-column: 1; min-width: 0; }
+  html.msa.msa-on-native .msa-native-body .quick-book-page > .el-card { position: sticky; top: var(--msa-space-4); grid-column: 2; }
+  html.msa.msa-on-native .msa-native-body .quick-book-page .quick-book-form { grid-template-columns: minmax(0, 1fr); margin-top: 0 !important; }
+  html.msa.msa-on-native .msa-native-body .quick-book-page .quick-book-form > :is(.el-form-item:first-child, .el-row) { grid-column: 1 / -1; }
+  html.msa.msa-on-native .msa-native-body .quick-book-page .quick-book-form > .el-row { margin-bottom: 0 !important; }
+  /* 窄栏里备注框高一些，写得下两三句话。 */
+  html.msa.msa-on-native .msa-native-body .quick-book-page .quick-book-form .el-textarea__inner { min-height: 132px !important; }
+}
+
+/* ---------- 选人弹窗（选择共同预定人、选择使用人）----------
+   原站把样式都写在元素上，这里按结构覆盖：上面一行条件，下面左右两栏（候选、已选），底部取消和确定。
+   宽度收到 880px；灰底去掉；绿色换成北大红；字号只用 12 和 14。 */
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog { --el-dialog-width: min(880px, calc(100vw - 32px)) !important; width: min(880px, calc(100vw - 32px)) !important; padding: 0 !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__header { margin: 0; padding: 14px 20px !important; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__title { font: var(--msa-type-title) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__headerbtn { top: 6px; right: 8px; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body { padding: var(--msa-space-4) 20px !important; color: var(--msa-ink); font: var(--msa-type-body); }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__footer { padding: var(--msa-space-3) 20px !important; border-top: 1px solid var(--msa-line-soft); }
+/* 条件一行：人员分类、学生类型、已选人数 */
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:first-child { margin: 0 0 var(--msa-space-3) !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:first-child > div { gap: var(--msa-space-2) var(--msa-space-4) !important; align-items: flex-end !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:first-child > div > div > div:first-child { margin-bottom: 2px !important; color: var(--msa-ink-2) !important; font: var(--msa-type-caption) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:first-child > div > div > div[style*="font-size: 16px"] { display: flex; align-items: center; height: var(--msa-control); color: var(--msa-brand) !important; font: var(--msa-type-body-strong) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-select__wrapper { min-height: var(--msa-control) !important; font: var(--msa-type-body); }
+/* 左右两栏 */
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) { gap: var(--msa-space-4) !important; height: min(440px, calc(100vh - 320px)) !important; min-height: 240px; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div { min-width: 0; border: 1px solid var(--msa-line) !important; border-radius: var(--msa-radius-s) !important; background: var(--msa-surface) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:first-child { padding: 10px var(--msa-space-3) !important; border-bottom: 1px solid var(--msa-line-soft) !important; background: var(--msa-surface-muted) !important; color: var(--msa-ink) !important; font: var(--msa-type-body-strong) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:first-child > div[style*="font-size: 12px"] { margin-top: var(--msa-space-1) !important; color: var(--msa-ink-3) !important; font: var(--msa-type-caption) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body .el-input--small .el-input__wrapper { min-height: 32px; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body .el-input--small .el-input__inner { font: var(--msa-type-body); }
+/* 一行一个人：姓名 14px、身份小标签、下面一行 12px 的学号等。候选的整行可点。 */
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:nth-child(2) > div { padding: 0 !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:nth-child(2) > div > div[style*="padding: 12px"] { padding: var(--msa-space-2) var(--msa-space-3) !important; border-bottom: 1px solid var(--msa-line-soft) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:nth-child(2) > div > div[style*="cursor: pointer"]:hover { background: var(--msa-brand-soft) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body div[style*="font-weight: 500"][style*="ellipsis"] { color: var(--msa-ink) !important; font: var(--msa-type-body-strong) !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body div[style*="font-size: 12px"][style*="ellipsis"] { color: var(--msa-ink-3) !important; font: var(--msa-type-caption) !important; font-variant-numeric: tabular-nums; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body .el-tag { height: 20px; margin-left: 6px !important; padding: 0 6px; border: 0 !important; border-radius: var(--msa-space-1) !important; background: var(--msa-brand-soft) !important; color: var(--msa-brand) !important; font: var(--msa-type-caption); }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body .el-button.is-text { padding: 2px 4px !important; background: none !important; color: var(--msa-brand) !important; font: var(--msa-type-body); }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-checkbox__input.is-checked .el-checkbox__inner { border-color: var(--msa-brand) !important; background: var(--msa-brand) !important; }
+/* 候选一栏底部的翻页 */
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:nth-child(3) { justify-content: center !important; padding: var(--msa-space-2) !important; border-top: 1px solid var(--msa-line-soft) !important; }
+/* 翻页和其他页面一样：上一页、第 x / y 页、下一页，不带跳转。原来的翻页藏起来，只用来接收点击。 */
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-pagination.el-pagination.el-pagination { display: none !important; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .msa-pager--plain { flex: 1; padding: 0; border-top: 0; }
+/* 已选一栏还没有人时，提示在这一栏正中。 */
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:nth-child(2):has(> div[style*="text-align: center"]) { display: flex; align-items: center; justify-content: center; }
+html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:nth-child(2) > div[style*="text-align: center"] { padding: var(--msa-space-4) !important; color: var(--msa-ink-3) !important; font: var(--msa-type-body); }
+@media (max-width: 720px) {
+  html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) { flex-direction: column !important; height: auto !important; }
+  html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div { flex: none !important; max-height: 60vh; }
+  html.msa .el-overlay-dialog:is([aria-label*="选择参会人"], [aria-label*="选择使用人"]) .el-dialog__body > div:nth-child(2) > div > div:nth-child(2) { min-height: 180px; }
+}
+
+/* 表单：活动名称和使用人并排，共同预定人、备注和按钮占整行。活动时间和预定人不显示。 */
+/* 原站给表单套的边框和内边距去掉：它已经在卡片里，上面有提示那一行隔开。 */
+html.msa.msa-on-native .msa-native-body .quick-book-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: var(--msa-space-4) 0 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form > .el-form-item:last-child { margin-bottom: 0; }
+html.msa.msa-on-native .msa-native-body .quick-book-form > * { grid-column: 1 / -1; }
+html.msa.msa-on-native .msa-native-body .quick-book-form > .el-form-item:first-child { grid-column: 1; }
+html.msa.msa-on-native .msa-native-body .quick-book-form > .el-row { grid-column: 2; margin: 0 !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form > .el-row > .el-col { flex: 1 1 0; max-width: 100%; padding: 0 !important; }
+html.msa.msa-on-native .msa-native-body .quick-book-form .el-form-item__label { color: var(--msa-ink-2); font: var(--msa-type-caption); }
+@media (max-width: 720px) {
+  html.msa.msa-on-native .msa-native-body .quick-book-form > :is(.el-form-item:first-child, .el-row) { grid-column: 1 / -1; }
+}
+
+/* ---------- 全院通讯录 ----------
+   一行筛选（搜索姓名、人员类型、查询、重置，右端是邮箱状态），下面是脚本画的表和翻页。 */
+html.msa.msa-on-native .msa-native-body :is(.directory-system, .directory-content, .person-list-container) { display: block !important; height: auto !important; min-height: 0 !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
+/* 筛选行填满整行：搜索姓名占满剩余宽度，旁边是人员类型。
+   原站的重置和右端的「邮箱全部合格」标签不显示。窄屏时搜索框独占一行。 */
+html.msa.msa-on-native .msa-native-body .directory-system .search-card { margin: 0 0 var(--msa-space-3) !important; }
+html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-row { display: flex !important; flex-wrap: wrap; align-items: center; gap: var(--msa-space-2); margin: 0 !important; }
+html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-row > .el-col { flex: none !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; text-align: left !important; }
+html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-row > .el-col:nth-child(1) { flex: 1 1 220px !important; }
+html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-row > .el-col:nth-child(2) { flex: 0 1 220px !important; min-width: 140px; }
+/* 查询和重置按钮都不显示：回车或换人员类型时脚本替用户点查询。 */
+html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-row > .el-col:nth-child(n+3) { display: none !important; }
+html.msa.msa-on-native .msa-native-body .directory-system .search-card :is(.el-input, .el-select) { width: 100% !important; }
+html.msa.msa-on-native .msa-native-body .directory-system .search-card :is(.el-input__wrapper, .el-select__wrapper) { box-sizing: border-box; min-height: var(--msa-control) !important; }
+html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-button { height: var(--msa-control) !important; margin: 0 !important; padding: 0 var(--msa-space-4) !important; }
+@media (max-width: 520px) {
+  html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-row > .el-col:nth-child(1) { flex: 1 1 100% !important; }
+  html.msa.msa-on-native .msa-native-body .directory-system .search-card .el-row > .el-col:nth-child(2) { flex: 1 1 120px !important; }
+}
+html.msa .msa-dir { display: flex; flex-direction: column; gap: var(--msa-space-3); }
+html.msa .msa-dir .msa-status { margin: 0; }
+html.msa .msa-dir .msa-pager { padding: var(--msa-space-1) 0 0; border-top: 0; }
+/* 脚本画的表格 */
+html.msa .msa-table-wrap { overflow-x: auto; border: 1px solid var(--msa-line); border-radius: var(--msa-radius-s); }
+/* 列宽按固定比例分（写在每个表头上），不随这一页的内容变；放不下的内容用省略号。 */
+html.msa .msa-table { width: 100%; min-width: 560px; table-layout: fixed; border-collapse: collapse; color: var(--msa-ink); font: var(--msa-type-body); }
+html.msa .msa-table th { padding: 9px var(--msa-space-3); border-bottom: 1px solid var(--msa-line); background: var(--msa-surface-muted); color: var(--msa-ink-2); font: var(--msa-type-caption); font-weight: 600; text-align: left; white-space: nowrap; }
+html.msa .msa-table td { padding: 10px var(--msa-space-3); border-bottom: 1px solid var(--msa-line-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.msa .msa-table tbody tr:last-child td { border-bottom: 0; }
+html.msa .msa-table tbody tr:hover { background: var(--msa-brand-soft); }
+html.msa .msa-table td:first-child { font-weight: 500; white-space: nowrap; }
+html.msa .msa-table__sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+html.msa .msa-table__sort:hover { color: var(--msa-brand); }
+html.msa .msa-table__mail { color: var(--msa-brand); text-decoration: none; white-space: nowrap; }
+html.msa .msa-table__mail:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 我参加的：原站的标题和说明那一行不显示。 */
+html.msa.msa-on-native .msa-native-body .my-related-activity-rooms > .page-header { display: none !important; }
+
+/* 翻页居中，和通知列表一致 */
+html.msa.msa-on-native :is(.msa-native, .msa-native-body) :is(.el-pagination, .pagination, .pagination-wrapper, .pagination-container, .activity-pagination) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--msa-space-2) var(--msa-space-4);
+  margin: var(--msa-space-4) auto 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.msa.msa-on-native :is(.msa-native, .msa-native-body) :is(.pagination, .pagination-wrapper, .pagination-container, .activity-pagination) .el-pagination { margin: 0 !important; }
+
+/* 所有日程：原站自己的返回栏不显示，返回在标题的上级里。 */
+html.msa.msa-on-native .full-calendar-container > .calendar-header { display: none !important; }
+html.msa.msa-on-native .full-calendar-container > .calendar-main { padding: 20px !important; }
+
+/* ---------- 个人中心 ----------
+   一张卡片：标题行（右侧切换「我的信息 / 站内信」），一行个人概况（头像、姓名、身份、几项基本信息），
+   下面是分类页签和各组信息。原站的图标页头和左侧栏不显示。 */
+html.msa.msa-on-native #app > .page-header.msa-native-body { display: none !important; }
+html.msa.msa-on-native .me-page.msa-native-body > .me-layout { display: block !important; margin: 0 !important; padding: 0 !important; }
+html.msa.msa-on-native .me-page .me-sidebar { position: static !important; box-sizing: border-box; display: block !important; width: auto !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin: 0 !important; padding: 20px !important; border: 0 !important; border-bottom: 1px solid var(--msa-line-soft) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.msa.msa-on-native .me-page .profile-card {
+  display: grid !important;
+  grid-template-columns: 56px auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--msa-space-1) var(--msa-space-3);
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+html.msa.msa-on-native .me-page .avatar-circle { grid-row: 1 / span 2; width: 56px !important; height: 56px !important; margin: 0 !important; border-width: 1px !important; box-shadow: none !important; }
+html.msa.msa-on-native .me-page .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+html.msa.msa-on-native .me-page .profile-card-name { margin: 0 !important; color: var(--msa-ink) !important; font: var(--msa-type-heading) !important; }
+html.msa.msa-on-native .me-page .profile-card-tag { justify-self: start; margin: 0 !important; }
+html.msa.msa-on-native .me-page .profile-info-list { grid-column: 2 / -1; display: flex !important; flex-direction: row !important; flex-wrap: wrap; width: auto !important; gap: 0 var(--msa-space-5); margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.msa.msa-on-native .me-page .pi-row { display: flex !important; flex: none; align-items: baseline; justify-content: flex-start !important; width: auto !important; gap: var(--msa-space-2); margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.msa.msa-on-native .me-page .pi-label { color: var(--msa-ink-3) !important; font: var(--msa-type-caption) !important; }
+html.msa.msa-on-native .me-page .pi-label .el-icon { display: none; }
+html.msa.msa-on-native .me-page .pi-value { max-width: none !important; overflow: visible !important; white-space: nowrap; color: var(--msa-ink) !important; font: var(--msa-type-body) !important; font-variant-numeric: tabular-nums; }
+html.msa.msa-on-native .me-page.msa-native-body { display: block !important; }
+html.msa.msa-on-native .me-page :is(.me-layout, .me-main, .me-card, .me-tabs) { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+html.msa.msa-on-native .me-page .me-main { margin: 0 !important; padding: var(--msa-space-2) 20px 20px !important; background: transparent !important; }
+html.msa.msa-on-native .me-page :is(.me-card, .me-tabs) { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.msa.msa-on-native .me-page .me-tabs > .el-tabs__header { margin: 0 0 var(--msa-space-4) !important; padding: 0 !important; background: transparent !important; }
+html.msa.msa-on-native .me-page .me-tabs .el-tabs__item { height: 44px; padding: 0 var(--msa-space-4) !important; color: var(--msa-ink-2); font: var(--msa-type-body); }
+html.msa.msa-on-native .me-page .me-tabs .el-tabs__item:first-child { padding-left: 0 !important; }
+html.msa.msa-on-native .me-page .me-tabs .el-tabs__item.is-active { color: var(--msa-brand); }
+html.msa.msa-on-native .me-page .me-tabs .el-tabs__active-bar { background: var(--msa-brand); }
+html.msa.msa-on-native .me-page .me-tabs :is(.el-tabs__content, .el-tab-pane) { margin: 0 !important; padding: 0 !important; }
+/* 说明和按钮一行 */
+html.msa.msa-on-native .me-page :is(.basic-action-bar, .tab-action-bar) { display: flex !important; align-items: center; gap: var(--msa-space-3); margin: 0 0 var(--msa-space-4) !important; padding: 0 !important; }
+html.msa.msa-on-native .me-page :is(.basic-action-bar, .tab-action-bar) .el-alert { flex: 1; margin: 0 !important; }
+html.msa.msa-on-native .me-page .el-alert { padding: var(--msa-space-2) var(--msa-space-3) !important; border: 0 !important; border-radius: var(--msa-radius-s) !important; background: var(--msa-surface-muted) !important; }
+html.msa.msa-on-native .me-page .el-alert__description { margin: 0 !important; color: var(--msa-ink-2) !important; font: var(--msa-type-caption) !important; }
+/* 一组信息：小标题加一条线，下面是标签在上、值在下的字段，宽屏三列。 */
+html.msa.msa-on-native .me-page .info-group { margin: 0 0 var(--msa-space-5) !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.msa.msa-on-native .me-page .info-group:last-child { margin-bottom: 0 !important; }
+html.msa.msa-on-native .me-page .info-group-title { display: flex; align-items: center; margin: 0 0 var(--msa-space-3) !important; padding: 0 0 var(--msa-space-2) !important; border: 0 !important; border-bottom: 1px solid var(--msa-line-soft) !important; background: transparent !important; color: var(--msa-ink) !important; font: var(--msa-type-title) !important; }
+html.msa.msa-on-native .me-page .info-group-title .title-bar { display: none !important; }
+html.msa.msa-on-native .me-page .info-group .el-row { margin: 0 !important; padding: 0 !important; row-gap: var(--msa-space-3); }
+html.msa.msa-on-native .me-page .info-group .el-row > .el-col { padding: 0 var(--msa-space-4) 0 0 !important; }
+html.msa.msa-on-native .me-page .field-item { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+html.msa.msa-on-native .me-page .field-label { margin: 0 0 2px !important; color: var(--msa-ink-3) !important; font: var(--msa-type-caption) !important; }
+html.msa.msa-on-native .me-page .field-value { color: var(--msa-ink) !important; font: var(--msa-type-body) !important; overflow-wrap: anywhere; }
+@media (min-width: 960px) {
+  html.msa.msa-on-native .me-page .info-group .el-row > .el-col-12 { flex: 0 0 33.3333% !important; max-width: 33.3333% !important; }
+}
+@media (max-width: 520px) {
+  html.msa.msa-on-native .me-page .info-group .el-row > .el-col-12 { flex: 0 0 100% !important; max-width: 100% !important; }
+  html.msa.msa-on-native .me-page :is(.basic-action-bar, .tab-action-bar) { flex-direction: column; align-items: stretch; }
+  html.msa.msa-on-native .me-page .profile-card { grid-template-columns: 56px minmax(0, 1fr); }
+  html.msa.msa-on-native .me-page .profile-card-tag { grid-column: 2; }
+  html.msa.msa-on-native .me-page .profile-info-list { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  /* 窄屏上日程表的房间列不再固定，否则把时间列全挡住。 */
+  html.msa.msa-on-native .msa-native-body .schedule-grid :is(.room-head, .room-cell) { position: static !important; }
+  html.msa.msa-on-native .msa-native-body > :is(.main-content, .shell-body) > :is(.content-wrapper, .main-content) { padding: var(--msa-space-4) !important; }
+}
+
+/* ---------- 待办事项管理 ----------
+   一行筛选（搜索、状态；右边是添加事项和清空已完成），下面是脚本画的列表：一行一条，左边一个圆圈表示完成。 */
+html.msa.msa-on-native .msa-native-body .todo-list-page { display: block !important; height: auto !important; min-height: 0 !important; padding: 0 !important; background: transparent !important; }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar { margin: 0 0 var(--msa-space-2) !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar > .el-card__body { padding: 0 !important; }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .actions { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--msa-space-2); }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .left-actions { display: flex !important; flex: 1 1 320px; align-items: center; gap: var(--msa-space-2); min-width: 0; margin: 0 !important; }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .left-actions > .el-input { flex: 1 1 200px; width: auto !important; min-width: 0; }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .left-actions > .el-select { flex: 0 1 160px; width: auto !important; min-width: 110px; }
+/* 搜索和重置按钮不显示：回车或换状态时脚本替用户点搜索。 */
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .left-actions > .el-button { display: none !important; }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .right-actions { display: flex !important; flex: none; align-items: center; gap: var(--msa-space-2); margin: 0 !important; }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar :is(.el-input__wrapper, .el-select__wrapper) { box-sizing: border-box; min-height: var(--msa-control) !important; font: var(--msa-type-body); }
+html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .el-button { height: var(--msa-control) !important; margin: 0 !important; padding: 0 var(--msa-space-4) !important; font: var(--msa-type-body) !important; }
+html.msa .msa-todopage .msa-status { margin: 0; padding: var(--msa-space-5) 0; text-align: center; }
+html.msa .msa-todopage .msa-pager { padding-bottom: 0; }
+/* 列表下面一行统计：总计、进行中、已完成、完成率。 */
+html.msa .msa-todopage__stats { margin: 0; padding: var(--msa-space-3) 0 0; border-top: 1px solid var(--msa-line-soft); color: var(--msa-ink-3); font: var(--msa-type-caption); font-variant-numeric: tabular-nums; }
+html.msa .msa-todopage .msa-pager + .msa-todopage__stats { border-top: 0; padding-top: var(--msa-space-2); text-align: center; }
+/* 圆圈、文字、操作三样在一行里上下居中。 */
+html.msa .msa-todopage .msa-todo { flex-wrap: nowrap; align-items: center; gap: var(--msa-space-3); }
+html.msa .msa-todopage .msa-todo__main { flex: 1 1 0; gap: 2px; }
+html.msa .msa-todopage .msa-todo .msa-link { margin-left: 0; }
+html.msa .msa-todopage .msa-todo__desc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--msa-space-1) var(--msa-space-2); font-variant-numeric: tabular-nums; }
+/* 圆圈：未完成是空心，完成是北大红实心加一个白勾。在这一行里上下居中，白勾在圆圈正中。 */
+html.msa .msa-todo__tick { position: relative; flex: none; box-sizing: border-box; width: 18px; height: 18px; min-width: 0; margin: 0; padding: 0; -webkit-appearance: none; appearance: none; border: 1.5px solid var(--msa-ink-3); border-radius: 50%; background: var(--msa-surface); cursor: pointer; transition: border-color var(--msa-ease), background var(--msa-ease); }
+html.msa .msa-todo__tick:hover:not(:disabled) { border-color: var(--msa-brand); }
+html.msa .msa-todo__tick:disabled { opacity: .4; cursor: default; }
+html.msa .msa-todo__tick.is-on { border-color: var(--msa-brand); background: var(--msa-brand); }
+html.msa .msa-todo__tick.is-on::after { content: ''; position: absolute; top: 50%; left: 50%; box-sizing: border-box; width: 5px; height: 9px; border: solid var(--msa-on-brand); border-width: 0 1.5px 1.5px 0; transform: translate(-50%, -62%) rotate(45deg); }
+html.msa .msa-todo.is-done .msa-todo__title { color: var(--msa-ink-3); text-decoration: line-through; }
+/* 标签和状态：12px 的小标记，灰底；逾期用浅红底红字。 */
+html.msa .msa-todo__mark { padding: 0 6px; border-radius: var(--msa-radius-s); background: var(--msa-surface-muted); color: var(--msa-ink-2); font: var(--msa-type-caption); }
+html.msa .msa-todo__mark.is-late { background: var(--msa-brand-soft); color: var(--msa-brand); }
+html.msa .msa-todo__actions { display: flex; flex: none; align-items: center; gap: var(--msa-space-3); margin-left: auto; }
+html.msa .msa-link--quiet { color: var(--msa-ink-3); }
+html.msa .msa-link--quiet:hover { color: var(--msa-brand); }
+@media (max-width: 640px) {
+  html.msa.msa-on-native .msa-native-body .todo-list-page .action-bar .left-actions { flex-basis: 100%; }
+  html.msa .msa-todopage .msa-todo { flex-wrap: wrap; }
+  html.msa .msa-todopage .msa-todo__main { flex: 1 1 0; }
+  html.msa .msa-todopage .msa-todo__actions { flex-basis: 100%; justify-content: flex-end; }
+}
+
+/* 添加、编辑待办事项的弹窗：和选人弹窗同一个样子（标题一行、下面一条线；底部取消和保存，上面一条线）。
+   表单的标签在输入框上面，输入框占满一行。 */
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-dialog { --el-dialog-width: min(480px, calc(100vw - 32px)) !important; width: min(480px, calc(100vw - 32px)) !important; padding: 0 !important; border-radius: var(--msa-radius-m) !important; overflow: hidden; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-dialog__header { margin: 0; padding: 14px 20px !important; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-dialog__title { color: var(--msa-ink); font: var(--msa-type-title) !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-dialog__headerbtn { top: 6px; right: 8px; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-dialog__body { padding: var(--msa-space-4) 20px var(--msa-space-1) !important; color: var(--msa-ink); font: var(--msa-type-body); }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-dialog__footer { padding: var(--msa-space-3) 20px !important; border-top: 1px solid var(--msa-line-soft); }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-form-item { display: block !important; margin: 0 0 var(--msa-space-4) !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-form-item__label { display: block !important; width: auto !important; height: auto !important; margin: 0 0 var(--msa-space-1) !important; padding: 0 !important; color: var(--msa-ink-2) !important; font: var(--msa-type-body) !important; text-align: left !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-form-item__content { display: block !important; margin: 0 !important; line-height: normal !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] :is(.el-input, .el-date-editor, .el-textarea, .el-select) { width: 100% !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] :is(.el-input__wrapper, .el-select__wrapper) { box-sizing: border-box; min-height: var(--msa-control) !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] :is(.el-input__inner, .el-textarea__inner) { font: var(--msa-type-body) !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-textarea__inner { min-height: 88px !important; }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-form-item__content > .el-tag { height: 22px; padding: 0 6px; border: 0 !important; border-radius: var(--msa-radius-s); background: var(--msa-surface-muted) !important; color: var(--msa-ink-2) !important; font: var(--msa-type-caption); }
+html.msa .el-overlay-dialog[aria-label*="待办事项"] .el-dialog__footer .el-button { height: var(--msa-control) !important; padding: 0 var(--msa-space-4) !important; font: var(--msa-type-body) !important; }

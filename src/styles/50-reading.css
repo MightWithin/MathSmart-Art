@@ -1,0 +1,98 @@
+/* 脚本生成的卡片：通知列表与公告正文 */
+html.msa .msa-card {
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid var(--msa-line);
+  border-radius: var(--msa-radius-m);
+  background: var(--msa-surface);
+  box-shadow: var(--msa-shadow-card);
+  color: var(--msa-ink);
+  font: var(--msa-type-body);
+}
+
+/* 页面标题区：在卡片顶部，下面一条分隔线 */
+/* 所有页面的标题区是同一个样子：通栏、内边距 14px 20px、下面一条分隔线。 */
+html.msa .msa-pagehead { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--msa-space-1) var(--msa-space-4); padding: 14px 20px; border-bottom: 1px solid var(--msa-line-soft); }
+/* 目录和标题排成一行：工作台 / 学工事务平台 / 活动室预约。上级可点。 */
+html.msa .msa-pagehead__trail { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: baseline; min-width: 0; font: var(--msa-type-title); }
+html.msa .msa-crumbs { display: contents; }
+html.msa .msa-crumbs[hidden] { display: none; }
+html.msa .msa-crumb { padding: 0; border: 0; background: none; color: var(--msa-ink-3); font: inherit; font-weight: 400; text-decoration: none; cursor: pointer; }
+html.msa .msa-crumb:hover { color: var(--msa-brand); }
+html.msa .msa-crumb::after { content: '/'; margin: 0 var(--msa-space-2); color: var(--msa-ink-3); opacity: .5; pointer-events: none; }
+html.msa .msa-pagehead__title { min-width: 0; margin: 0; color: var(--msa-ink); font: var(--msa-type-title); overflow-wrap: anywhere; }
+html.msa .msa-pagehead__info { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--msa-space-1) var(--msa-space-4); margin-left: auto; }
+html.msa .msa-pagehead__meta { margin: 0; color: var(--msa-ink-3); font: var(--msa-type-body); font-variant-numeric: tabular-nums; }
+html.msa :is(.msa-pagehead__meta, .msa-pagehead__actions)[hidden] { display: none; }
+/* 业务页：标题区自己是一张卡片 */
+html.msa .msa-pagehead--bar { width: var(--msa-page); margin: 0 0 var(--msa-space-4) var(--msa-page-left); border: 1px solid var(--msa-line); }
+
+/* 通知列表 */
+/* 通知列表和公告与其他页面同宽（版心宽）；卡片里的内容和标题区左右对齐。 */
+html.msa :is(.msa-board, .msa-article) { width: 100%; }
+html.msa .msa-board { padding: 0 0 var(--msa-space-1); }
+html.msa .msa-board > :is(.msa-status, .msa-list, .msa-pager) { margin-inline: 20px; }
+html.msa .msa-list { margin: 0; padding: 0; list-style: none; }
+html.msa .msa-board .msa-list { align-content: start; }
+html.msa .msa-list .msa-row { display: flex; align-items: baseline; gap: var(--msa-space-3); min-width: 0; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .msa-list .msa-row:last-child,
+html.msa .msa-list .msa-row:not(.msa-hidden):not(:has(~ .msa-row:not(.msa-hidden))) { border-bottom: 0; }
+/* 标题只占一行，放不下的用省略号。 */
+html.msa .msa-list .msa-row__link { padding: 11px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.msa .msa-list .msa-row__link:hover { color: var(--msa-brand); }
+
+/* 分页 */
+html.msa .msa-pager { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--msa-space-2) var(--msa-space-4); padding: var(--msa-space-3) 0; border-top: 1px solid var(--msa-line-soft); }
+html.msa .msa-pager[hidden] { display: none; }
+html.msa .msa-pager__button { height: 32px; padding: 0 var(--msa-space-3); border: 1px solid var(--msa-line); border-radius: var(--msa-radius-s); background: var(--msa-surface); color: var(--msa-ink-2); font: var(--msa-type-body); cursor: pointer; }
+html.msa .msa-pager__button:hover:not(:disabled) { border-color: var(--msa-brand-line); color: var(--msa-brand); }
+html.msa .msa-pager__button:disabled { opacity: .4; cursor: default; }
+/* 跳转到 _：在翻页这一行的最右侧，不影响中间三样居中。窄屏时换到下一行。 */
+html.msa .msa-pager__jump { position: absolute; right: 0; display: inline-flex; align-items: center; gap: var(--msa-space-2); color: var(--msa-ink-3); font: var(--msa-type-body); white-space: nowrap; }
+html.msa .msa-pager__jump input { box-sizing: border-box; width: 44px; height: 32px; padding: 0 var(--msa-space-2); border: 1px solid var(--msa-line); border-radius: var(--msa-radius-s); background: var(--msa-surface); color: var(--msa-ink); font: var(--msa-type-body); font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+html.msa .msa-pager__jump input::-webkit-outer-spin-button,
+html.msa .msa-pager__jump input::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+html.msa .msa-pager__jump input:focus { border-color: var(--msa-brand); outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--msa-brand) 14%, transparent); }
+@media (max-width: 640px) { html.msa .msa-pager__jump { position: static; flex-basis: 100%; justify-content: center; } }
+html.msa .msa-pager__label { color: var(--msa-ink-3); font: var(--msa-type-body); font-variant-numeric: tabular-nums; }
+
+/* 公告正文 */
+html.msa .msa-article { padding: 0; }
+/* 底部操作条：公告末尾、卡片的最后一行，和顶部的目录行同一个样子（通栏、同样的内边距和字号），上面一条分隔线。
+   返回列表、上一条、下一条在左，附件在右。不随滚动停留。 */
+html.msa .msa-article__bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--msa-space-1) var(--msa-space-5); margin-top: var(--msa-space-6); padding: 14px 20px; border-top: 1px solid var(--msa-line-soft); font: var(--msa-type-title); font-weight: 400; }
+html.msa .msa-article__nav { padding: 0; border: 0; background: none; color: var(--msa-ink); font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--msa-ease); }
+html.msa .msa-article__nav:hover { color: var(--msa-brand); }
+html.msa .msa-article__nav[aria-disabled="true"] { color: var(--msa-ink-3); opacity: .6; cursor: default; pointer-events: none; }
+html.msa .msa-article__nav[hidden] { display: none; }
+html.msa .msa-article__files { margin-left: auto; color: var(--msa-brand); }
+/* 卡片和其他页面同宽，文字部分限宽 680px 并居中，一行大约 48 个字。 */
+html.msa .msa-article > :is(.msa-status, .msa-article__head, .msa-article__body, .msa-notice-attachments) { box-sizing: content-box; max-width: 680px; margin-inline: auto; padding-inline: 20px; }
+/* 公告自己的标题和一行信息，下面一条线与正文分开 */
+html.msa .msa-article__head { margin-top: var(--msa-space-5); padding-bottom: var(--msa-space-4); border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .msa-article__title { margin: 0; color: var(--msa-ink); font: var(--msa-type-heading); overflow-wrap: anywhere; }
+html.msa .msa-article__title:focus { outline: none; }
+html.msa .msa-article__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--msa-space-1) var(--msa-space-4); margin: var(--msa-space-2) 0 0; color: var(--msa-ink-3); font: var(--msa-type-body); font-variant-numeric: tabular-nums; }
+html.msa .msa-article__meta:empty { display: none; }
+html.msa .msa-article > .msa-article__body { margin-top: var(--msa-space-5); }
+html.msa .msa-article__body { color: var(--msa-ink); font: var(--msa-type-reading); overflow-wrap: anywhere; overflow-x: auto; }
+html.msa .msa-article__body:empty { display: none; }
+html.msa .msa-article__body > :first-child { margin-top: 0; }
+html.msa .msa-article__body > :last-child { margin-bottom: 0; }
+html.msa .msa-article__body :is(p, ul, ol, blockquote, pre, table) { margin: 0 0 var(--msa-space-4); }
+html.msa .msa-article__body :is(h1, h2, h3, h4, h5, h6) { margin: var(--msa-space-5) 0 var(--msa-space-2); font: var(--msa-type-title); }
+html.msa .msa-article__body a { color: var(--msa-brand); text-underline-offset: 3px; }
+html.msa .msa-article__body img { max-width: 100%; height: auto; border-radius: var(--msa-radius-s); }
+html.msa .msa-article__body table { border-collapse: collapse; font: var(--msa-type-body); }
+html.msa .msa-article__body :is(td, th) { padding: 6px var(--msa-space-3); border: 1px solid var(--msa-line); }
+html.msa .msa-article__body th { background: var(--msa-surface-muted); font-weight: 600; }
+html.msa .msa-article__body blockquote { padding-left: var(--msa-space-4); border-left: 3px solid var(--msa-line); color: var(--msa-ink-2); }
+
+/* 窗口够宽时通知列表分两列：先排满左列再排右列，同一行的两条对齐。
+   分隔线画在每行上边，第一行的那条被列表裁掉。断点和 portal.js 里的 wideBoard 一致。 */
+@media (min-width: 1200px) {
+  html.msa .msa-board .msa-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--msa-space-7); overflow: hidden; }
+  html.msa .msa-board .msa-list .msa-row.msa-row { grid-row: var(--msa-list-row); grid-column: var(--msa-list-col); margin-top: -1px; border-top: 1px solid var(--msa-line-soft); border-bottom: 0; }
+}
+
