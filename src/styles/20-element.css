@@ -160,8 +160,15 @@ html.msa .el-message-box__btns .el-button { height: var(--msa-control) !importan
 /* 标题居中的那种也按左对齐排。 */
 html.msa .el-message-box--center :is(.el-message-box__header, .el-message-box__title, .el-message-box__container, .el-message-box__btns) { justify-content: flex-start; text-align: left; }
 html.msa .el-message-box--center .el-message-box__btns { justify-content: flex-end; }
-/* 气泡式的确认（el-popconfirm）：一句话加两个小按钮。 */
-html.msa .el-popconfirm__main { display: flex; align-items: flex-start; gap: var(--msa-space-2); margin: 0 0 var(--msa-space-3); color: var(--msa-ink); font: var(--msa-type-body); }
-html.msa .el-popconfirm__icon { flex: none; margin: 2px 0 0 !important; color: var(--msa-brand) !important; }
-html.msa .el-popconfirm__action { display: flex; justify-content: flex-end; gap: var(--msa-space-2); margin: 0; }
-html.msa .el-popconfirm__action .el-button { margin: 0 !important; }
+/* 气泡式的确认（el-popconfirm，删除待办用的就是它）：原站把它贴在触发的按钮旁边，
+   但那个按钮在被脚本藏掉的原站表格里，气泡找不到位置，会跑到页面左上角。
+   这里不让它跟着按钮走，改成窗口正中的一个小确认框，背后加遮罩，样子和其他弹窗一致：一句话，前面是北大红的提示图标，右下是取消和确定。 */
+html.msa .el-popper.el-popover:has(> .el-popconfirm) { position: fixed !important; inset: 50% auto auto 50% !important; box-sizing: border-box; width: min(360px, calc(100vw - 32px)) !important; min-width: 0 !important; margin: 0 !important; padding: 20px !important; border: 0 !important; border-radius: var(--msa-radius-l) !important; background: var(--msa-surface) !important; box-shadow: var(--msa-shadow-pop), 0 0 0 100vmax rgb(0 0 0 / .36) !important; color: var(--msa-ink); transform: translate(-50%, -50%) !important; z-index: 3000 !important; }
+html.msa .el-popper.el-popover:has(> .el-popconfirm) > .el-popper__arrow { display: none !important; }
+html.msa .el-popconfirm__main { display: flex; align-items: flex-start; gap: var(--msa-space-2); margin: 0 0 var(--msa-space-4) !important; color: var(--msa-ink); font: var(--msa-type-body) !important; }
+html.msa .el-popconfirm__icon { flex: none; margin: 1px 0 0 !important; color: var(--msa-brand) !important; font-size: 20px !important; }
+html.msa .el-popconfirm__action { display: flex; justify-content: flex-end; gap: var(--msa-space-2); margin: 0 !important; }
+html.msa .el-popconfirm__action .el-button { height: var(--msa-control) !important; min-width: 64px; margin: 0 !important; padding: 0 var(--msa-space-4) !important; border-radius: var(--msa-radius-s) !important; font: var(--msa-type-body) !important; }
+/* 取消在原站是无框的文字按钮，这里和其他弹窗一样画成白底描边的次按钮。 */
+html.msa .el-popconfirm__action .el-button.is-text { border: 1px solid var(--msa-line) !important; background: var(--msa-surface) !important; color: var(--msa-ink-2) !important; }
+html.msa .el-popconfirm__action .el-button.is-text:hover { border-color: var(--msa-brand-line) !important; color: var(--msa-brand) !important; }

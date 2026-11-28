@@ -75,7 +75,13 @@ html.msa .msa-more:hover { color: var(--msa-brand-strong); text-decoration: unde
 
 /* 每个通知栏目只显示最近 6 条。原站一次把整个栏目的几十条都画出来，脚本要到下一帧才来得及藏，
    卡片会先被撑得很长再缩回去；这里直接用样式挡住第 7 条以后的。搜索时由脚本按是否匹配来显示。 */
-html.msa .msa-home:not(.msa-home--searching) .notice-section .notice-item-student:nth-child(n+7) { display: none !important; }
+html.msa .msa-home:not(.msa-home--searching) .notice-section .notice-item-student:nth-child(n+7),
+html.msa .msa-home:not(.msa-home--searching) .notice-section .notice-item-student:nth-child(n+7 of .notice-item-student) { display: none !important; }
+/* 原站的通知行很高（带摘要，一条两三百像素），脚本要到下一帧才把它换成一行标题。
+   还没换好的行先按一行的高度占位、内容不显示，卡片就不会先被撑得很长再缩回去。
+   脚本认不出、决定保持原样的行（.msa-rawrow）不受这条限制。 */
+html.msa .msa-home .notice-section .notice-item-student:not(.msa-row, .msa-rawrow) { box-sizing: border-box !important; height: 45px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-bottom: 1px solid var(--msa-line-soft) !important; background: none !important; box-shadow: none !important; overflow: hidden !important; }
+html.msa .msa-home .notice-section .notice-item-student:not(.msa-row, .msa-rawrow) > * { visibility: hidden !important; }
 /* 通知行 */
 html.msa .msa-home .msa-row {
   margin: 0 !important;

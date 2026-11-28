@@ -1067,7 +1067,9 @@
           const titleNode = card.querySelector('.notice-title-text');
           const noticeTitle = cleanTitle(titleNode?.textContent);
           const time = cleanTime(card.querySelector('.notice-date')?.textContent);
-          if (!noticeTitle || !time) continue;
+          // 读不出标题或时间的行保持原站的样子。
+          if (!noticeTitle || !time) { card.classList.add('msa-rawrow'); continue; }
+          card.classList.remove('msa-rawrow');
           const listed = findNotice(noticeIndex, { title: noticeTitle, time, category });
           const picked = { id: card.dataset.noticeId || card.dataset.id || listed?.id, title: noticeTitle, time, category };
           const url = pageUrl(picked);
@@ -1393,7 +1395,7 @@
       if (isHomePage()) document.title = homeTitle;
       article?.remove();
       home.querySelectorAll('.msa-row__link, .msa-badge, .msa-row__date, .msa-more').forEach(node => node.remove());
-      for (const className of ['msa-hidden', 'msa-row', 'msa-x-more', 'msa-x-tasks']) {
+      for (const className of ['msa-hidden', 'msa-row', 'msa-rawrow', 'msa-x-more', 'msa-x-tasks']) {
         home.querySelectorAll(`.${className}`).forEach(node => node.classList.remove(className));
       }
       home.querySelectorAll('[data-msa-section]').forEach(node => node.removeAttribute('data-msa-section'));
