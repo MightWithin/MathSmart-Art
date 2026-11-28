@@ -180,6 +180,11 @@ html.msa.msa-on-native .msa-native-body > :is(.main-content, .shell-body) > :is(
   background: transparent !important;
 }
 html.msa.msa-on-native .msa-native-body .content-inner { margin: 0 !important; padding: 0 !important; }
+/* 原站给内容区的左边距加了 0.3 秒的过渡（配合它的侧栏收放）。侧栏被脚本藏掉后，这段过渡会让内容从右边滑到中间，
+   看起来像一段加载动画；版式容器的过渡全部关掉。卡片只留颜色和阴影的过渡，尺寸变化不做动画。 */
+html.msa.msa-on-native :is(.msa-native, .msa-native-body),
+html.msa.msa-on-native .msa-native-body :is(.header, .main-content, .shell-body, .sidebar, .side-menu, .content-wrapper, .content-inner, .page-container) { transition: none !important; }
+html.msa.msa-on-native .msa-native-body .el-card { transition-property: border-color, box-shadow, background-color !important; }
 
 /* 内容区里原站的页面容器：去掉按整屏算的最小高度、灰底和重复的内边距。 */
 html.msa.msa-on-native .msa-native-body :is(.content-wrapper, .content-inner, .shell-body > .main-content) > :not(.el-overlay, .el-card, .el-alert, .el-table, .el-tabs),

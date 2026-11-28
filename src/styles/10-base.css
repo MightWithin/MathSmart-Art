@@ -61,6 +61,8 @@ html.msa .msa-card .msa-pagehead .msa-pagehead__title:is(:focus, :focus-visible)
    页头留着不动。文字晚 0.2 秒才出现，加载快的时候看不到它。 */
 /* 只是看不见，不拦点击：万一等待没有及时结束，页面也还能操作。 */
 html.msa.msa-wait #app > :not(.msa-shell) { opacity: 0 !important; }
+/* 等待期间页面里的过渡动画一律关掉：脚本这时在挪位置、藏侧栏，不该被看成内容从一边滑进来。 */
+html.msa.msa-wait #app :not(.msa-shell, .msa-shell *) { transition: none !important; }
 html.msa.msa-wait::before {
   content: '加载中…';
   position: fixed;

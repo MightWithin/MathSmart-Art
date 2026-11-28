@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MathSmart-Art
 // @namespace    https://github.com/guoguo/MathStupid
-// @version      0.4.1
+// @version      0.4.2
 // @description  北大数院 MathSmart 门户布局、学术报告、公告阅读和附件下载
 // @author       guoguo
 // @match        https://mathsmart.pku.edu.cn/*

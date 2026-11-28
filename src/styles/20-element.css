@@ -100,3 +100,68 @@ html.msa :is(.page-header, .page-head) {
 }
 html.msa :is(.description, .muted, .stat-label, .empty-state) { color: var(--msa-ink-3) !important; }
 html.msa .stat-value { color: var(--msa-ink) !important; font-variant-numeric: tabular-nums; }
+
+/* ---------- 从右侧展开的面板（el-drawer）----------
+   和弹窗一个样子，只是贴在窗口右边、占满高度：标题一行（title 字号）下面一条线，内容区左右 20px，底部操作上面一条线。
+   宽度不超过窗口；左边两个角是圆角。面板里的小节标题不用原站的蓝色竖条，改成一行加粗的字。 */
+html.msa .el-drawer { max-width: 100vw; border-radius: var(--msa-radius-l) 0 0 var(--msa-radius-l); background: var(--msa-surface) !important; box-shadow: var(--msa-shadow-pop) !important; color: var(--msa-ink); font: var(--msa-type-body); overflow: hidden; }
+html.msa .el-drawer.ltr { border-radius: 0 var(--msa-radius-l) var(--msa-radius-l) 0; }
+html.msa .el-drawer__header { align-items: center; margin: 0 !important; padding: 14px 12px 14px 20px !important; border-bottom: 1px solid var(--msa-line-soft); color: var(--msa-ink) !important; }
+html.msa .el-drawer__title { color: var(--msa-ink); font: var(--msa-type-title) !important; }
+html.msa .el-drawer__close-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: var(--msa-radius-s); color: var(--msa-ink-3) !important; }
+html.msa .el-drawer__close-btn:hover { background: var(--msa-brand-soft); color: var(--msa-brand) !important; }
+html.msa .el-drawer__close-btn:hover .el-icon { color: inherit !important; }
+html.msa .el-drawer__body { padding: var(--msa-space-4) 20px !important; font: var(--msa-type-body); }
+html.msa .el-drawer__footer { padding: var(--msa-space-3) 20px !important; border-top: 1px solid var(--msa-line-soft); }
+html.msa .el-drawer__footer .el-button { height: var(--msa-control) !important; padding: 0 var(--msa-space-4) !important; font: var(--msa-type-body) !important; }
+/* 面板里的内容：详情的标题、小节、说明表、时段和人员小卡片。 */
+html.msa .el-drawer .detail-header { padding-bottom: var(--msa-space-3) !important; border-bottom: 1px solid var(--msa-line-soft) !important; }
+html.msa .el-drawer .detail-title { color: var(--msa-ink) !important; font: var(--msa-type-title) !important; }
+html.msa .el-drawer .detail-section { margin-top: var(--msa-space-5) !important; }
+html.msa .el-drawer .section-title { margin: 0 0 var(--msa-space-2) !important; padding: 0 !important; border: 0 !important; color: var(--msa-ink-2) !important; font: var(--msa-type-body-strong) !important; }
+html.msa .el-drawer .section-title::before,
+html.msa .el-drawer .section-title::after { display: none !important; }
+html.msa .el-drawer .el-descriptions__table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--msa-line); border-radius: var(--msa-radius-s); overflow: hidden; }
+html.msa .el-drawer .el-descriptions__cell { padding: 9px var(--msa-space-3) !important; border: 0 !important; border-bottom: 1px solid var(--msa-line-soft) !important; font: var(--msa-type-body) !important; }
+html.msa .el-drawer .el-descriptions__table tr:last-child > .el-descriptions__cell { border-bottom: 0 !important; }
+html.msa .el-drawer .el-descriptions__label { width: 1%; background: var(--msa-surface-muted) !important; color: var(--msa-ink-3) !important; font-weight: 400 !important; white-space: nowrap; }
+html.msa .el-drawer .el-descriptions__content { color: var(--msa-ink) !important; overflow-wrap: anywhere; }
+html.msa .el-drawer .time-slot-list { padding: var(--msa-space-2) var(--msa-space-3) !important; border: 1px solid var(--msa-line) !important; border-radius: var(--msa-radius-s) !important; background: var(--msa-surface-muted) !important; }
+html.msa .el-drawer .time-slot-item { color: var(--msa-ink) !important; font: var(--msa-type-body) !important; font-variant-numeric: tabular-nums; }
+html.msa .el-drawer .attendee-card { padding: var(--msa-space-2) var(--msa-space-3) !important; border: 1px solid var(--msa-line) !important; border-radius: var(--msa-radius-s) !important; background: var(--msa-surface) !important; }
+html.msa .el-drawer .attendee-name { color: var(--msa-ink) !important; font: var(--msa-type-body) !important; }
+@media (max-width: 640px) {
+  html.msa .el-drawer { width: 100vw !important; border-radius: 0; }
+  html.msa .el-drawer .el-descriptions__table,
+  html.msa .el-drawer .el-descriptions__table :is(tbody, tr) { display: block; }
+  html.msa .el-drawer .el-descriptions__table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  html.msa .el-drawer .el-descriptions__label { width: auto; }
+}
+
+/* ---------- 确认框（el-message-box）----------
+   删除待办这类「确定要……吗？」的小弹窗，和站内其他弹窗一个样子：标题一行（title 字号）下面一条线，
+   正文是一句话，前面的图标用北大红；底部取消和确定，上面一条线。宽 400px，不超过窗口。 */
+html.msa .el-message-box { --el-messagebox-width: min(400px, calc(100vw - 32px)); box-sizing: border-box; width: min(400px, calc(100vw - 32px)) !important; max-width: none !important; padding: 0 !important; border: 0 !important; background: var(--msa-surface) !important; color: var(--msa-ink); font: var(--msa-type-body); overflow: hidden; }
+html.msa .el-message-box__header { display: flex; align-items: center; gap: var(--msa-space-2); margin: 0 !important; padding: 14px 44px 14px 20px !important; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .el-message-box__title { display: flex; align-items: center; gap: var(--msa-space-2); min-width: 0; color: var(--msa-ink) !important; font: var(--msa-type-title) !important; line-height: 24px !important; }
+html.msa .el-message-box__headerbtn { top: 12px !important; right: 12px !important; display: inline-flex; align-items: center; justify-content: center; width: 28px !important; height: 28px !important; padding: 0; border-radius: var(--msa-radius-s); }
+html.msa .el-message-box__headerbtn .el-message-box__close { color: var(--msa-ink-3) !important; }
+html.msa .el-message-box__headerbtn:hover { background: var(--msa-brand-soft); }
+html.msa .el-message-box__headerbtn:hover .el-message-box__close { color: var(--msa-brand) !important; }
+html.msa .el-message-box__content { padding: var(--msa-space-4) 20px !important; color: var(--msa-ink) !important; font: var(--msa-type-body) !important; }
+html.msa .el-message-box__container { display: flex; align-items: flex-start; gap: var(--msa-space-2); }
+html.msa .el-message-box__status { position: static !important; flex: none; margin: 1px 0 0; transform: none !important; color: var(--msa-brand) !important; font-size: 20px !important; }
+html.msa .el-message-box__status.el-message-box-icon--success { color: var(--msa-success) !important; }
+html.msa .el-message-box__message { min-width: 0; margin: 0 !important; padding: 0 !important; overflow-wrap: anywhere; }
+html.msa .el-message-box__message p { margin: 0; color: var(--msa-ink); font: var(--msa-type-body); line-height: 22px !important; }
+html.msa .el-message-box__input { padding-top: var(--msa-space-3) !important; }
+html.msa .el-message-box__btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--msa-space-2); padding: var(--msa-space-3) 20px !important; border-top: 1px solid var(--msa-line-soft); }
+html.msa .el-message-box__btns .el-button { height: var(--msa-control) !important; margin: 0 !important; padding: 0 var(--msa-space-4) !important; font: var(--msa-type-body) !important; }
+/* 标题居中的那种也按左对齐排。 */
+html.msa .el-message-box--center :is(.el-message-box__header, .el-message-box__title, .el-message-box__container, .el-message-box__btns) { justify-content: flex-start; text-align: left; }
+html.msa .el-message-box--center .el-message-box__btns { justify-content: flex-end; }
+/* 气泡式的确认（el-popconfirm）：一句话加两个小按钮。 */
+html.msa .el-popconfirm__main { display: flex; align-items: flex-start; gap: var(--msa-space-2); margin: 0 0 var(--msa-space-3); color: var(--msa-ink); font: var(--msa-type-body); }
+html.msa .el-popconfirm__icon { flex: none; margin: 2px 0 0 !important; color: var(--msa-brand) !important; }
+html.msa .el-popconfirm__action { display: flex; justify-content: flex-end; gap: var(--msa-space-2); margin: 0; }
+html.msa .el-popconfirm__action .el-button { margin: 0 !important; }

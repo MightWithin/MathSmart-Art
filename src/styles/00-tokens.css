@@ -48,7 +48,8 @@ html.msa:root {
   --msa-gutter: clamp(16px, 4vw, 32px);
   /* 版心按窗口宽度（100vw，含滚动条）计算并定位。这样页面有没有滚动条，版心都在同一个位置；
      页头的红色照常铺满可用宽度，不需要为滚动条预留一条空白。 */
-  --msa-page: min(1120px, calc(100vw - var(--msa-gutter) - var(--msa-gutter)));
+  /* 版心最宽 1120px；在「Art 设置」里改了显示区域宽度后，--msa-page-max 是设的像素数。 */
+  --msa-page: min(var(--msa-page-max, 1120px), calc(100vw - var(--msa-gutter) - var(--msa-gutter)));
   --msa-page-left: calc((100vw - var(--msa-page)) / 2);
   --msa-control: 36px;
 

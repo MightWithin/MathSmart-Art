@@ -73,6 +73,9 @@ html.msa .msa-home :is(.card-header-title, .services-title) { margin: 0 !importa
 html.msa .msa-more { flex: none; margin-left: auto; color: var(--msa-brand); font: var(--msa-type-body); text-decoration: none; white-space: nowrap; }
 html.msa .msa-more:hover { color: var(--msa-brand-strong); text-decoration: underline; text-underline-offset: 3px; }
 
+/* 每个通知栏目只显示最近 6 条。原站一次把整个栏目的几十条都画出来，脚本要到下一帧才来得及藏，
+   卡片会先被撑得很长再缩回去；这里直接用样式挡住第 7 条以后的。搜索时由脚本按是否匹配来显示。 */
+html.msa .msa-home:not(.msa-home--searching) .notice-section .notice-item-student:nth-child(n+7) { display: none !important; }
 /* 通知行 */
 html.msa .msa-home .msa-row {
   margin: 0 !important;

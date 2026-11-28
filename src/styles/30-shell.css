@@ -218,3 +218,38 @@ html.msa .msa-popover__item--danger { margin-top: var(--msa-space-1); border-top
   html.msa .msa-nav { gap: 0; }
   html.msa .msa-nav :is(.msa-nav__link, .msa-nav__group > a) { padding-inline: var(--msa-space-2); }
 }
+
+/* ---------- Art 设置弹窗 ----------
+   和站内其他弹窗一个样子：标题一行（title 字号）下面一条线，底部操作上面一条线。每项设置一行：左边名称和说明，右边开关。 */
+html.msa .msa-dialog-wrap { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: var(--msa-space-4); background: rgb(0 0 0 / .36); }
+html.msa .msa-dialog { box-sizing: border-box; display: flex; flex-direction: column; width: min(480px, 100%); max-height: 100%; border-radius: var(--msa-radius-l); background: var(--msa-surface); box-shadow: var(--msa-shadow-pop); color: var(--msa-ink); font: var(--msa-type-body); overflow: hidden; }
+html.msa .msa-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: var(--msa-space-3); padding: 14px 12px 14px 20px; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .msa-dialog__title { margin: 0; font: var(--msa-type-title); }
+html.msa .msa-dialog__close { width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--msa-radius-s); background: none; color: var(--msa-ink-3); font-size: 20px; line-height: 1; cursor: pointer; }
+html.msa .msa-dialog__close:hover { background: var(--msa-brand-soft); color: var(--msa-brand); }
+html.msa .msa-dialog__body { padding: var(--msa-space-1) 20px; overflow-y: auto; }
+html.msa .msa-setting { display: flex; align-items: center; gap: var(--msa-space-4); padding: var(--msa-space-3) 0; border-bottom: 1px solid var(--msa-line-soft); }
+html.msa .msa-setting:last-child { border-bottom: 0; }
+html.msa .msa-setting__text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+html.msa .msa-setting__title { color: var(--msa-ink); font: var(--msa-type-body); }
+html.msa .msa-setting__note { color: var(--msa-ink-3); font: var(--msa-type-caption); }
+/* 开关：关是灰色，开是北大红，圆钮滑到右边。 */
+html.msa .msa-toggle { position: relative; flex: none; box-sizing: border-box; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: var(--msa-line); cursor: pointer; -webkit-appearance: none; appearance: none; transition: background var(--msa-ease); }
+html.msa .msa-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--msa-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: transform var(--msa-ease); }
+html.msa .msa-toggle[aria-checked="true"] { background: var(--msa-brand); }
+html.msa .msa-toggle[aria-checked="true"]::after { transform: translateX(16px); }
+html.msa .msa-dialog__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--msa-space-2) var(--msa-space-4); padding: var(--msa-space-3) 20px; border-top: 1px solid var(--msa-line-soft); }
+html.msa .msa-dialog__actions { display: flex; align-items: center; gap: var(--msa-space-4); margin-left: auto; }
+/* 显示区域宽度：说明在上，下面一行是滑杆和当前的像素数。
+   滑杆自己画：4px 高的细轨，走过的一段是北大红，其余是灰；圆钮 16px，白底红边，悬停和拖动时外面一圈浅红。 */
+html.msa .msa-setting--stack { flex-direction: column; align-items: stretch; gap: var(--msa-space-2); }
+html.msa .msa-range { display: flex; align-items: center; gap: var(--msa-space-4); }
+html.msa .msa-range__value { flex: none; min-width: 72px; color: var(--msa-ink-2); font: var(--msa-type-body); font-variant-numeric: tabular-nums; text-align: right; }
+html.msa .msa-range input { flex: 1; min-width: 0; height: 20px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+html.msa .msa-range input:focus { outline: 0; }
+html.msa .msa-range input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--msa-brand) var(--msa-fill, 0%), var(--msa-line) var(--msa-fill, 0%)); }
+html.msa .msa-range input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--msa-brand) var(--msa-fill, 0%), var(--msa-line) var(--msa-fill, 0%)); }
+html.msa .msa-range input::-webkit-slider-thumb { box-sizing: border-box; width: 16px; height: 16px; margin-top: -6px; border: 2px solid var(--msa-brand); border-radius: 50%; background: var(--msa-surface); box-shadow: 0 0 0 0 transparent; -webkit-appearance: none; appearance: none; transition: box-shadow var(--msa-ease); }
+html.msa .msa-range input::-moz-range-thumb { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--msa-brand); border-radius: 50%; background: var(--msa-surface); transition: box-shadow var(--msa-ease); }
+html.msa .msa-range input:is(:hover, :focus-visible, :active)::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--msa-brand) 16%, transparent); }
+html.msa .msa-range input:is(:hover, :focus-visible, :active)::-moz-range-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--msa-brand) 16%, transparent); }

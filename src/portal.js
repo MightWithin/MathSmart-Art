@@ -1,5 +1,5 @@
   // 统一页头、学生首页、通知阅读和业务页外壳。结构与类名按 DESIGN.md 编写。
-  function installPortal({ noticeApi, isHomePage, isEnabled, loadSeminars, store }) {
+  function installPortal({ noticeApi, isHomePage, isEnabled, loadSeminars, store, disable }) {
     /* ---------- 原站约定 ---------- */
     const params = ['msa-notice', 'msa-title', 'msa-time', 'msa-category', 'msa-view'];
     const categories = {
@@ -745,7 +745,7 @@
       trigger.classList.toggle('msa-account__trigger--login', guest);
 
       // 账户菜单只有个人中心和退出登录；原站页头里的其他入口（旧内网、学院邮箱等）不放进来。
-      const items = ['个人中心', '退出登录'].filter(key => native.has(key));
+      const items = ['个人中心', 'Art 设置', '退出登录'].filter(key => key === 'Art 设置' ? !guest : native.has(key));
       const key = JSON.stringify(items);
       accountActions = native;
       if (guest) {
@@ -763,10 +763,135 @@
         const action = button(`msa-popover__item${item === '退出登录' ? ' msa-popover__item--danger' : ''}`, item);
         action.addEventListener('click', () => {
           closeAccount(true);
-          accountActions.get(item)?.click();
+          if (item === 'Art 设置') openSettings();
+          else accountActions.get(item)?.click();
         });
         return action;
       }));
+    }
+
+    /* ---------- Art 设置 ---------- */
+    // 账户菜单里的「Art 设置」：一个弹窗，里面是脚本自己的几个开关，改了马上生效（注明刷新生效的除外）。
+    const options = [
+      { key: 'seminars', title: '首页显示学术报告', note: '从学院官网读取近期的学术报告，放在首页右列。' },
+      { key: 'quietConsole', title: '静音调试日志', note: '不显示原站打在控制台里的调试信息。刷新后生效。' },
+    ];
+    const optionOn = key => store?.get(key) !== false;
+    // 显示区域宽度：内容最宽多少像素（800–2000），默认 1120。
+    const pageMax = () => {
+      const value = Number(store?.get('pageMax'));
+      return value >= 800 && value <= 2000 ? value : 1120;
+    };
+    function applyPageWidth() {
+      const value = pageMax();
+      const style = document.documentElement.style;
+      if (value !== 1120) style.setProperty('--msa-page-max', `${value}px`);
+      else style.removeProperty('--msa-page-max');
+    }
+    let settings;
+    function closeSettings() {
+      if (!settings) return;
+      settings.wrap.remove();
+      settings.restore?.focus?.({ preventScroll: true });
+      settings = undefined;
+    }
+    function openSettings() {
+      closeSettings();
+      const wrap = element('div', 'msa-dialog-wrap');
+      const dialog = element('div', 'msa-dialog');
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-labelledby', 'msa-settings-title');
+      const head = element('header', 'msa-dialog__head');
+      const title = element('h2', 'msa-dialog__title', 'Art 设置');
+      title.id = 'msa-settings-title';
+      const close = button('msa-dialog__close', '×');
+      close.setAttribute('aria-label', '关闭');
+      close.addEventListener('click', closeSettings);
+      head.append(title, close);
+      const body = element('div', 'msa-dialog__body');
+      // 显示区域宽度：一条滑杆，右边是当前的像素数。
+      const width = element('div', 'msa-setting msa-setting--stack');
+      const widthText = element('div', 'msa-setting__text');
+      const widthName = element('span', 'msa-setting__title', '显示区域宽度');
+      widthName.id = 'msa-setting-pageMax';
+      widthText.append(widthName, element('span', 'msa-setting__note', '内容最宽多少像素。窗口比它窄时，内容随窗口变窄。'));
+      const widthRow = element('div', 'msa-range');
+      const slider = element('input');
+      slider.type = 'range';
+      slider.min = '800';
+      slider.max = '2000';
+      slider.step = '20';
+      slider.setAttribute('aria-labelledby', widthName.id);
+      const shown = element('output', 'msa-range__value');
+      const showWidth = () => {
+        const value = pageMax();
+        slider.value = String(value);
+        // 滑杆左边已经走过的一段涂成北大红。
+        slider.style.setProperty('--msa-fill', `${(value - 800) / 1200 * 100}%`);
+        setText(shown, `${value} 像素`);
+      };
+      slider.addEventListener('input', () => {
+        store?.set('pageMax', Number(slider.value));
+        applyPageWidth();
+        showWidth();
+        sync();
+      });
+      widthRow.append(slider, shown);
+      width.append(widthText, widthRow);
+      showWidth();
+      body.append(width);
+      body.append(...options.map(option => {
+        const row = element('div', 'msa-setting');
+        const text = element('div', 'msa-setting__text');
+        const name = element('span', 'msa-setting__title', option.title);
+        name.id = `msa-setting-${option.key}`;
+        text.append(name, element('span', 'msa-setting__note', option.note));
+        const toggle = button('msa-toggle', '');
+        toggle.setAttribute('role', 'switch');
+        toggle.setAttribute('aria-labelledby', name.id);
+        toggle.setAttribute('aria-checked', String(optionOn(option.key)));
+        toggle.addEventListener('click', () => {
+          const on = !optionOn(option.key);
+          store?.set(option.key, on);
+          toggle.setAttribute('aria-checked', String(on));
+          if (option.key === 'seminars' && !on) home?.querySelector('.msa-seminars')?.remove();
+          sync();
+        });
+        row.append(text, toggle);
+        return row;
+      }));
+      const foot = element('footer', 'msa-dialog__foot');
+      const actions = element('span', 'msa-dialog__actions');
+      if (disable) {
+        const off = button('msa-link msa-link--quiet', '停用美化');
+        off.title = '回到原站的样子。之后要重新启用，用油猴菜单里的「启用美化」。';
+        off.addEventListener('click', () => {
+          if (!confirm('停用后页面回到原站的样子，这个设置入口也会消失。\n要重新启用，请用油猴菜单里的「启用美化」。\n\n确定停用吗？')) return;
+          closeSettings();
+          disable();
+        });
+        actions.append(off);
+      }
+      const done = button('msa-pager__button', '完成');
+      done.addEventListener('click', closeSettings);
+      actions.append(done);
+      foot.append(actions);
+      dialog.append(head, body, foot);
+      wrap.append(dialog);
+      wrap.addEventListener('pointerdown', event => { if (event.target === wrap) closeSettings(); });
+      wrap.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { event.stopPropagation(); closeSettings(); return; }
+        if (event.key !== 'Tab') return;
+        // 焦点留在弹窗里。
+        const stops = [...dialog.querySelectorAll('button:not([hidden]), input')];
+        const first = stops[0], last = stops[stops.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
+      settings = { wrap, restore: part('.msa-account__trigger') };
+      document.body.append(wrap);
+      body.querySelector('input, .msa-toggle')?.focus({ preventScroll: true });
     }
 
     /* ---------- 搜索 ---------- */
@@ -1849,6 +1974,39 @@
       showRoomGrid(view, grid, [['free', '可预约'], ['busy', '已占用'], ['off', '不可选']], '');
     }
 
+    // 选人弹窗里脚本要做的两件事：标题去掉表情符号、候选一栏的翻页换成统一的样子。
+    // 单独成一个函数：只有弹窗里面在变时（勾选人、翻页、搜索）只跑这一段，不必把整页重新对一遍。
+    function syncPickers(scope) {
+      // 选人弹窗的标题去掉开头的表情符号。
+      for (const heading of scope.querySelectorAll('.el-dialog__title')) {
+        const plain = heading.textContent.replace(/^[^\p{L}\p{N}]+/u, '');
+        if (plain && plain !== heading.textContent) heading.textContent = plain;
+      }
+      // 选人弹窗候选一栏的翻页换成和其他页面一样的「上一页 第 x / y 页 下一页」，点击转给原来的翻页。
+      for (const native of scope.querySelectorAll('.el-overlay-dialog .el-pagination')) {
+        const host = native.parentElement;
+        let pager = host.querySelector(':scope > .msa-pager');
+        if (!pager) {
+          pager = element('nav', 'msa-pager msa-pager--plain');
+          const turn = (label, selector) => {
+            const control = button('msa-pager__button', label);
+            control.addEventListener('click', () => host.querySelector(`.el-pagination ${selector}`)?.click());
+            return control;
+          };
+          pager.append(turn('上一页', '.btn-prev'), element('span', 'msa-pager__label'), turn('下一页', '.btn-next'));
+          host.append(pager);
+        }
+        const numbers = [...native.querySelectorAll('.el-pager li.number')].map(item => Number(item.textContent));
+        const page = Number(native.querySelector('.el-pager li.is-active')?.textContent) || 1;
+        const last = Math.max(page, ...numbers, 1);
+        const [prev, label, next] = pager.children;
+        const text = `第 ${page} / ${last} 页`;
+        if (label.textContent !== text) label.textContent = text;
+        prev.disabled = !!native.querySelector('.btn-prev')?.disabled;
+        next.disabled = !!native.querySelector('.btn-next')?.disabled;
+      }
+    }
+
     // 按教室查看（快速预约页）：一间活动室一周的时段，行是时段、列是日期；点格子转去勾原站的时段控件，预约表单仍由原站处理。
     function syncRoomBooking(app, quick) {
       const current = {
@@ -1890,34 +2048,7 @@
         ...labelled(/^活动时间/),
         ...labelled(/^预定人/).map(item => item.closest('.el-col') || item),
       ].filter(Boolean));
-      // 选人弹窗的标题去掉开头的表情符号。
-      for (const heading of quick.querySelectorAll('.el-dialog__title')) {
-        const plain = heading.textContent.replace(/^[^\p{L}\p{N}]+/u, '');
-        if (plain && plain !== heading.textContent) heading.textContent = plain;
-      }
-      // 选人弹窗候选一栏的翻页换成和其他页面一样的「上一页 第 x / y 页 下一页」，点击转给原来的翻页。
-      for (const native of quick.querySelectorAll('.el-overlay-dialog .el-pagination')) {
-        const host = native.parentElement;
-        let pager = host.querySelector(':scope > .msa-pager');
-        if (!pager) {
-          pager = element('nav', 'msa-pager msa-pager--plain');
-          const turn = (label, selector) => {
-            const control = button('msa-pager__button', label);
-            control.addEventListener('click', () => host.querySelector(`.el-pagination ${selector}`)?.click());
-            return control;
-          };
-          pager.append(turn('上一页', '.btn-prev'), element('span', 'msa-pager__label'), turn('下一页', '.btn-next'));
-          host.append(pager);
-        }
-        const numbers = [...native.querySelectorAll('.el-pager li.number')].map(item => Number(item.textContent));
-        const page = Number(native.querySelector('.el-pager li.is-active')?.textContent) || 1;
-        const last = Math.max(page, ...numbers, 1);
-        const [prev, label, next] = pager.children;
-        const text = `第 ${page} / ${last} 页`;
-        if (label.textContent !== text) label.textContent = text;
-        prev.disabled = !!native.querySelector('.btn-prev')?.disabled;
-        next.disabled = !!native.querySelector('.btn-next')?.disabled;
-      }
+      syncPickers(quick);
       // 「选择共同预定人」的小按钮只留加号，文字放进提示里。
       // 有的活动室这一项叫「参与人员」，按钮是「选择参与人员」，做法一样。
       const picker = [...quick.querySelectorAll('.quick-book-form .el-button--small')].find(node => /选择(?:共同预定人|参与人员)/.test(actionLabel(node)));
@@ -2657,7 +2788,7 @@
       syncToday();
       syncHomeTodos();
       const content = home.querySelector('.student-main-content');
-      if (loadSeminars && content && !content.querySelector('.msa-seminars')) {
+      if (loadSeminars && optionOn('seminars') && content && !content.querySelector('.msa-seminars')) {
         const section = createSeminarSection(loadSeminars);
         const firstNotice = content.querySelector('.notice-section');
         if (firstNotice) firstNotice.after(section);
@@ -2667,6 +2798,17 @@
       decorateNotices();
       updateSearch();
       if (wasReading) restoreNoticePosition();
+    }
+
+    let lightPending = false;
+    function scheduleLight() {
+      if (pending || lightPending) return;
+      lightPending = true;
+      requestAnimationFrame(() => {
+        lightPending = false;
+        const quick = document.querySelector('.quick-book-page');
+        if (!pending && isEnabled() && shell && quick) syncPickers(quick);
+      });
     }
 
     function schedule() {
@@ -2706,10 +2848,19 @@
     wideBoard.addEventListener('change', schedule);
     addEventListener('resize', schedule);
 
+    if (document.documentElement) applyPageWidth();
     if (isEnabled() && document.documentElement) beginWait();
 
     function watch() {
-      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
+      new MutationObserver(records => {
+        // 变化全在弹窗里面时走轻的那条路，页面本身没变，不用整页重新对。
+        const inside = records.every(record => {
+          const node = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+          return Boolean(node?.closest?.('.el-overlay'));
+        });
+        if (inside) scheduleLight();
+        else schedule();
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
       sync();
     }
     window.addEventListener('popstate', schedule);

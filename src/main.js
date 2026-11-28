@@ -25,7 +25,10 @@ __NOTICE_FEATURE__
   const noticeApi = createSiteNoticeApi(store);
   installCaptureCommands(() => enabled);
   const isHomePage = () => /^\/schedule\/?$/.test(location.pathname);
-  const syncPortal = installPortal({ noticeApi, isHomePage, isEnabled: () => enabled, loadSeminars: fetchMathSeminars, store });
+  const syncPortal = installPortal({
+    noticeApi, isHomePage, isEnabled: () => enabled, loadSeminars: fetchMathSeminars, store,
+    disable: () => { GM_setValue(KEY_ENABLED, false); setEnabled(false); },
+  });
   installNoticeAttachments(noticeApi, () => isHomePage() && !document.querySelector('.msa-home'));
 
   /* ---------- 样式注入 ---------- */

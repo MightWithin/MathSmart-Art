@@ -14,6 +14,10 @@
 
 已有 MathSmart-Art 的本地版本时，可以用新版文件的内容覆盖原来的脚本条目并保存。Tampermonkey 的「用户脚本更新」开启自动安装后，后续版本会通过 GitHub Releases 分发。
 
+## 构建
+
+在仓库根目录运行 `python3 build.py`，用 `src/` 重新生成同目录的 `mathsmart-art.user.js`。构建仅需 Python 3 标准库。
+
 ## 许可证
 
 [MIT](LICENSE)
